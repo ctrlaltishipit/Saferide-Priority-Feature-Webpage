@@ -115,7 +115,7 @@ export function Methods() {
         {/* the route behind the flow, web only */}
         <svg className="absolute inset-x-10 top-[34px] hidden h-[3px] w-[calc(100%-80px)] xl:block" preserveAspectRatio="none" viewBox="0 0 100 3" aria-hidden="true">
           <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#E2E2E2" strokeWidth="3" />
-          <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#276EF1" strokeWidth="3" strokeDasharray="2.2 2.8" style={{ animation: "dashflow 1.6s linear infinite" }} />
+          <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#2563EB" strokeWidth="3" strokeDasharray="2.2 2.8" style={{ animation: "dashflow 1.6s linear infinite" }} />
         </svg>
         <ol className="relative m-0 grid list-none gap-3 p-0 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
           {METHODS.map((m, i) => {

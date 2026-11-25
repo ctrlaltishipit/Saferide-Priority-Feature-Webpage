@@ -7,10 +7,10 @@ import { SourceSnippet } from "./case/primitives";
 /* ───────────────────────────── Ticker ───────────────────────────── */
 const TICKER = [
   ["CONTEXTUAL SAFETY BRIEF", "#F6BC2F"],
-  ["SAFETY PRIORITY MATCH", "#276EF1"],
+  ["SAFETY PRIORITY MATCH", "#2563EB"],
   ["SAFETY CIRCLE", "#06C167"],
   ["SAFER ANCHORS", "#F6BC2F"],
-  ["ARRIVAL CHECK-IN", "#276EF1"],
+  ["ARRIVAL CHECK-IN", "#2563EB"],
   ["CONSENT BY DEFAULT", "#06C167"],
   ["PLAIN LANGUAGE GUIDANCE", "#F6BC2F"],
 ] as const;
@@ -146,7 +146,7 @@ function JugglingIllustration() {
       aria-label="After midnight in Hyderabad: a tired rider has Uber, Ola, Rapido, inDrive, Mana Yatri and Maps open plus the family chat, runs a six-point safety checklist by hand, and the tired driver in the waiting cab is something no app tells her about"
     >
       {/* moon clock */}
-      <circle cx="434" cy="50" r="28" fill="#0A0D13" />
+      <circle cx="434" cy="50" r="28" fill="#0D1827" />
       <text x="434" y="55" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fff" fontFamily="Helvetica,Arial">12:15</text>
       <text x="434" y="92" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#6B6B6B" fontFamily="Helvetica,Arial">after midnight</text>
 
@@ -156,38 +156,38 @@ function JugglingIllustration() {
       </text>
       {/* row 1 */}
       <g style={{ animation: "bobY 4.6s ease-in-out infinite" }}>
-        <rect x="16" y="30" width="56" height="26" rx="13" fill="#0A0D13" />
+        <rect x="16" y="30" width="56" height="26" rx="13" fill="#0D1827" />
         <text x="44" y="47" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#fff" fontFamily="Helvetica,Arial">Uber</text>
       </g>
       <g style={{ animation: "bobY 5s .4s ease-in-out infinite" }}>
         <rect x="80" y="30" width="54" height="26" rx="13" fill="#fff" stroke="#E2E2E2" />
         <circle cx="95" cy="43" r="6" fill="#B3D243" />
         <circle cx="95" cy="43" r="2.4" fill="#fff" />
-        <text x="105" y="47" fontSize="11" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">Ola</text>
+        <text x="105" y="47" fontSize="11" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">Ola</text>
       </g>
       <g style={{ animation: "bobY 4.8s .8s ease-in-out infinite" }}>
         <rect x="142" y="30" width="78" height="26" rx="13" fill="#fff" stroke="#E2E2E2" />
         <circle cx="157" cy="43" r="6.5" fill="#F6BC2F" />
-        <text x="157" y="46.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">R</text>
-        <text x="168" y="47" fontSize="11" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">Rapido</text>
+        <text x="157" y="46.5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">R</text>
+        <text x="168" y="47" fontSize="11" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">Rapido</text>
       </g>
       <g style={{ animation: "bobY 5.2s 1.2s ease-in-out infinite" }}>
         <rect x="228" y="30" width="62" height="26" rx="13" fill="#fff" stroke="#E2E2E2" />
         <path d="M243 35 c-3.4 0 -5.6 2.4 -5.6 5.4 c0 3.8 5.6 8 5.6 8 s5.6 -4.2 5.6 -8 c0 -3 -2.2 -5.4 -5.6 -5.4z" fill="#DE1135" />
-        <text x="253" y="47" fontSize="11" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">Maps</text>
+        <text x="253" y="47" fontSize="11" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">Maps</text>
       </g>
       {/* row 2 */}
       <g style={{ animation: "bobY 5s .6s ease-in-out infinite" }}>
         <rect x="16" y="64" width="82" height="26" rx="13" fill="#fff" stroke="#E2E2E2" />
         <rect x="27" y="71" width="13" height="13" rx="3.5" fill="#A7E92F" />
-        <text x="33.5" y="80.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">in</text>
-        <text x="46" y="81" fontSize="11" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">inDrive</text>
+        <text x="33.5" y="80.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">in</text>
+        <text x="46" y="81" fontSize="11" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">inDrive</text>
       </g>
       <g style={{ animation: "bobY 4.7s 1s ease-in-out infinite" }}>
         <rect x="106" y="64" width="100" height="26" rx="13" fill="#fff" stroke="#E2E2E2" />
         <circle cx="121" cy="77" r="6.5" fill="#0AA1A7" />
         <text x="121" y="80.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#fff" fontFamily="Helvetica,Arial">M</text>
-        <text x="132" y="81" fontSize="11" fontWeight="800" fill="#111" fontFamily="Helvetica,Arial">Mana Yatri</text>
+        <text x="132" y="81" fontSize="11" fontWeight="800" fill="#0D1827" fontFamily="Helvetica,Arial">Mana Yatri</text>
       </g>
       <g style={{ animation: "bobY 5.4s 1.4s ease-in-out infinite" }}>
         <rect x="214" y="64" width="112" height="26" rx="13" fill="#EAF6EF" stroke="#BFE6CE" />
@@ -211,7 +211,7 @@ function JugglingIllustration() {
           "text reached",
         ].map((label, i) => (
           <g key={label}>
-            <circle cx="36" cy={166 + i * 23} r="3" fill={i < 3 ? "#276EF1" : "#F6BC2F"} />
+            <circle cx="36" cy={166 + i * 23} r="3" fill={i < 3 ? "#2563EB" : "#F6BC2F"} />
             <text x="46" y={169.5 + i * 23} fontSize="10" fontWeight="700" fill="#545454" fontFamily="Helvetica,Arial">
               {label}
             </text>
@@ -224,34 +224,34 @@ function JugglingIllustration() {
         {/* shadow */}
         <ellipse cx="120" cy="308" rx="52" ry="7" fill="#000" opacity=".08" />
         {/* legs */}
-        <path d="M104 236 l-4 62 h11 l5-56 z" fill="#1E2733" />
-        <path d="M130 236 l6 62 h-11 l-7-57 z" fill="#26303E" />
-        <rect x="96" y="294" width="18" height="8" rx="4" fill="#0A0D13" />
-        <rect x="124" y="294" width="18" height="8" rx="4" fill="#0A0D13" />
+        <path d="M104 236 l-4 62 h11 l5-56 z" fill="#1D2A44" />
+        <path d="M130 236 l6 62 h-11 l-7-57 z" fill="#1D2A44" />
+        <rect x="96" y="294" width="18" height="8" rx="4" fill="#0D1827" />
+        <rect x="124" y="294" width="18" height="8" rx="4" fill="#0D1827" />
         {/* slouched body */}
-        <path d="M98 160 c-6 26 -6 54 2 78 c12 6 26 6 36 0 c8 -26 6 -52 -2 -78 c-12 -7 -26 -7 -36 0z" fill="#3B6FE0" />
+        <path d="M98 160 c-6 26 -6 54 2 78 c12 6 26 6 36 0 c8 -26 6 -52 -2 -78 c-12 -7 -26 -7 -36 0z" fill="#2563EB" />
         {/* slipping bag */}
         <path d="M132 168 c8 20 10 40 8 58" stroke="#8E3B70" strokeWidth="6" fill="none" strokeLinecap="round" />
         <rect x="132" y="222" width="26" height="34" rx="8" fill="#8E3B70" />
         {/* arm holding phone up, elbow bent */}
-        <path d="M100 176 c-14 8 -22 20 -22 34" stroke="#3B6FE0" strokeWidth="11" fill="none" strokeLinecap="round" />
+        <path d="M100 176 c-14 8 -22 20 -22 34" stroke="#2563EB" strokeWidth="11" fill="none" strokeLinecap="round" />
         <path d="M78 210 c0 8 4 14 12 16" stroke="#E8B08A" strokeWidth="8" fill="none" strokeLinecap="round" />
         {/* phone, glowing */}
-        <rect x="78" y="196" width="26" height="44" rx="6" fill="#0A0D13" />
+        <rect x="78" y="196" width="26" height="44" rx="6" fill="#0D1827" />
         <rect x="81" y="200" width="20" height="36" rx="3" fill="#EFF4FE" />
-        <rect x="84" y="205" width="14" height="3.5" rx="1.7" fill="#276EF1" />
+        <rect x="84" y="205" width="14" height="3.5" rx="1.7" fill="#2563EB" />
         <rect x="84" y="212" width="10" height="3" rx="1.5" fill="#C9CED4" />
         <rect x="84" y="218" width="12" height="3" rx="1.5" fill="#C9CED4" />
         <path d="M70 192 l-5-6 M74 188 l-3-8 M66 200 l-8-3" stroke="#8FB4F2" strokeWidth="2" strokeLinecap="round" opacity=".8" style={{ animation: "blink 2.4s ease infinite" }} />
         {/* head, tilted and tired */}
         <g transform="rotate(-6 120 134)">
           <circle cx="120" cy="134" r="19" fill="#E8B08A" />
-          <path d="M101 128 a19 19 0 0132 -9 c6 4 8 12 6 18 c-2 -8 -8 -12 -14 -13 c-9 -2 -18 0 -24 4z" fill="#1F1F1F" />
-          <circle cx="139" cy="122" r="7" fill="#1F1F1F" />
+          <path d="M101 128 a19 19 0 0132 -9 c6 4 8 12 6 18 c-2 -8 -8 -12 -14 -13 c-9 -2 -18 0 -24 4z" fill="#0D1827" />
+          <circle cx="139" cy="122" r="7" fill="#0D1827" />
           {/* closed, heavy eyes + under-eye lines */}
-          <path d="M111 136 q3.5 3 7 0 M126 135 q3.5 3 7 0" stroke="#1F1F1F" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          <path d="M111 136 q3.5 3 7 0 M126 135 q3.5 3 7 0" stroke="#0D1827" strokeWidth="1.8" fill="none" strokeLinecap="round" />
           <path d="M112 141 q3 1.6 5.5 0 M127 140 q3 1.6 5.5 0" stroke="#C68B62" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-          <path d="M117 148 q4 2.4 8 0" stroke="#1F1F1F" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <path d="M117 148 q4 2.4 8 0" stroke="#0D1827" strokeWidth="1.5" fill="none" strokeLinecap="round" />
         </g>
         {/* rider's sleepy drift */}
         <text x="152" y="112" fontSize="11" fontWeight="800" fill="#9AA0A6" fontFamily="Helvetica,Arial" style={{ animation: "blink 3s ease infinite" }}>z</text>
@@ -261,24 +261,24 @@ function JugglingIllustration() {
       {/* ── the waiting cab with a tired driver ── */}
       <g transform="translate(30 0)">
         <ellipse cx="340" cy="304" rx="78" ry="7" fill="#000" opacity=".1" />
-        <path d="M268 296 v-16 c0-6.5 4.6-11.5 11-12.5 l14-2.5 14-15 c3-3.2 7-5 11.4-5 h42 c4.4 0 8.4 1.8 11.4 5 l13.5 14.5 14.5 2.5 c6 1 10.2 6 10.2 12.5 v16.5 z" fill="#0A0D13" />
+        <path d="M268 296 v-16 c0-6.5 4.6-11.5 11-12.5 l14-2.5 14-15 c3-3.2 7-5 11.4-5 h42 c4.4 0 8.4 1.8 11.4 5 l13.5 14.5 14.5 2.5 c6 1 10.2 6 10.2 12.5 v16.5 z" fill="#0D1827" />
         {/* windows: tired driver at the wheel */}
         <path d="M311 265 l11-12 c1.8-2 4.4-3 7-3 h8 v15 z" fill="#8FB4F2" opacity=".9" />
         <g>
-          <rect x="345" y="252" width="26" height="13" rx="3" fill="#16264A" />
+          <rect x="345" y="252" width="26" height="13" rx="3" fill="#1E6091" />
           <circle cx="354" cy="256" r="5" fill="#C68B62" />
           {/* heavy eyelids */}
-          <path d="M351.5 256 q1.4 1.4 3 0 M356 255.8 q1.2 1.2 2.6 0" stroke="#1F1F1F" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-          <path d="M349 252 a5.5 5.5 0 0110 -1" stroke="#1F1F1F" strokeWidth="2.4" fill="none" />
+          <path d="M351.5 256 q1.4 1.4 3 0 M356 255.8 q1.2 1.2 2.6 0" stroke="#0D1827" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+          <path d="M349 252 a5.5 5.5 0 0110 -1" stroke="#0D1827" strokeWidth="2.4" fill="none" />
           <rect x="360" y="258" width="7" height="2.6" rx="1.3" fill="#C68B62" />
           <circle cx="368.5" cy="260" r="4" fill="none" stroke="#4A5568" strokeWidth="1.7" />
         </g>
         <path d="M28 0" />
-        <path d="M276 291 h146" stroke="#1B2330" strokeWidth="1.5" />
+        <path d="M276 291 h146" stroke="#1D2A44" strokeWidth="1.5" />
         <rect x="416" y="276" width="6" height="6" rx="2" fill="#FFF7DE" />
         <rect x="266" y="276" width="5.5" height="6" rx="2" fill="#DE1135" />
-        <circle cx="302" cy="297" r="12" fill="#05070B" /><circle cx="302" cy="297" r="5.5" fill="#8A96A6" />
-        <circle cx="384" cy="297" r="12" fill="#05070B" /><circle cx="384" cy="297" r="5.5" fill="#8A96A6" />
+        <circle cx="302" cy="297" r="12" fill="#0D1827" /><circle cx="302" cy="297" r="5.5" fill="#8A96A6" />
+        <circle cx="384" cy="297" r="12" fill="#0D1827" /><circle cx="384" cy="297" r="5.5" fill="#8A96A6" />
         {/* driver's sleepy drift */}
         <text x="376" y="244" fontSize="10" fontWeight="800" fill="#9AA0A6" fontFamily="Helvetica,Arial" style={{ animation: "blink 2.6s ease infinite" }}>z</text>
         <text x="384" y="236" fontSize="13" fontWeight="800" fill="#C9CED4" fontFamily="Helvetica,Arial" style={{ animation: "blink 2.6s .4s ease infinite" }}>Z</text>
@@ -357,21 +357,21 @@ export function DecisionEngine() {
         >
           <g fontFamily="Helvetica,Arial">
             <rect x="16" y="22" width="220" height="44" rx="12" fill="#FFFFFF" stroke="#E2E2E2" />
-            <circle cx="42" cy="44" r="10" fill="#000" />
+            <circle cx="42" cy="44" r="10" fill="#0D1827" />
             <path d="M42 38v6l4 3" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />
             <text x="62" y="49" fontSize="19" fontWeight="700">Time &amp; duration</text>
             <rect x="16" y="76" width="220" height="44" rx="12" fill="#FFFFFF" stroke="#E2E2E2" />
-            <rect x="32" y="90" width="20" height="16" rx="3" fill="none" stroke="#000" strokeWidth="2" />
-            <path d="M32 98h20" stroke="#000" strokeWidth="2" />
+            <rect x="32" y="90" width="20" height="16" rx="3" fill="none" stroke="#0D1827" strokeWidth="2" />
+            <path d="M32 98h20" stroke="#0D1827" strokeWidth="2" />
             <text x="62" y="103" fontSize="19" fontWeight="700">Route context</text>
             <rect x="16" y="130" width="220" height="44" rx="12" fill="#FFFFFF" stroke="#E2E2E2" />
             <path d="M42 138c-5 0-8.5 3.6-8.5 8.2 0 5.8 8.5 12.3 8.5 12.3s8.5-6.5 8.5-12.3C50.5 141.6 47 138 42 138z" fill="#06C167" />
             <text x="62" y="157" fontSize="19" fontWeight="700">Nearby anchors</text>
             <rect x="16" y="184" width="220" height="44" rx="12" fill="#FFFFFF" stroke="#E2E2E2" />
-            <path d="M42 192l8 3.2v4.4c0 4.8-3.4 8.8-8 10.4-4.6-1.6-8-5.6-8-10.4v-4.4z" fill="#276EF1" />
+            <path d="M42 192l8 3.2v4.4c0 4.8-3.4 8.8-8 10.4-4.6-1.6-8-5.6-8-10.4v-4.4z" fill="#2563EB" />
             <text x="62" y="211" fontSize="19" fontWeight="700">Eligible-driver supply</text>
             <rect x="16" y="238" width="220" height="44" rx="12" fill="#FFFFFF" stroke="#E2E2E2" />
-            <rect x="30" y="258" width="7" height="10" rx="2" fill="#000" />
+            <rect x="30" y="258" width="7" height="10" rx="2" fill="#0D1827" />
             <rect x="40" y="252" width="7" height="16" rx="2" fill="#6B6B6B" />
             <rect x="50" y="246" width="7" height="22" rx="2" fill="#C9CED4" />
             <text x="66" y="265" fontSize="19" fontWeight="700">Data confidence</text>
@@ -384,7 +384,7 @@ export function DecisionEngine() {
             ].map((d, i) => (
               <path key={d} d={d} fill="none" stroke="#A6A6A6" strokeWidth="2.5" strokeDasharray="7 6" style={{ animation: `dashflow ${1.4 + (i % 3) * 0.1}s linear infinite` }} />
             ))}
-            <rect x="360" y="92" width="300" height="120" rx="18" fill="#000000" />
+            <rect x="360" y="92" width="300" height="120" rx="18" fill="#0D1827" />
             <text x="510" y="136" textAnchor="middle" fontSize="21" fontWeight="800" fill="#fff">DETERMINISTIC RULES</text>
             <text x="510" y="158" textAnchor="middle" fontSize="15" fill="#A6A6A6">explainable · auditable · no ML in MVP</text>
             <g style={{ animation: "blink 2.2s ease infinite" }}>
@@ -426,8 +426,8 @@ const PRINCIPLES = [
     text: "SafeRide Priority gives contextual guidance and says so clearly. It makes no safety promises.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <circle cx="15" cy="15" r="13" stroke="#000" strokeWidth="2" />
-        <path d="M9 15.5l4 4 8-9" stroke="#276EF1" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="15" cy="15" r="13" stroke="#0D1827" strokeWidth="2" />
+        <path d="M9 15.5l4 4 8-9" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -437,7 +437,7 @@ const PRINCIPLES = [
     text: "No crime data, no personal risk profiles, no sensitive attributes. Ever.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <circle cx="15" cy="14" r="8" stroke="#000" strokeWidth="2" />
+        <circle cx="15" cy="14" r="8" stroke="#0D1827" strokeWidth="2" />
         <path d="M4 26L26 4" stroke="#DE1135" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     ),
@@ -448,7 +448,7 @@ const PRINCIPLES = [
     text: "Limited Data replaces confident labels when there is not enough coverage.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <rect x="5" y="16" width="5" height="9" rx="1.5" fill="#000" />
+        <rect x="5" y="16" width="5" height="9" rx="1.5" fill="#0D1827" />
         <rect x="12.5" y="11" width="5" height="14" rx="1.5" fill="#6B6B6B" />
         <rect x="20" y="6" width="5" height="19" rx="1.5" fill="#E2E2E2" />
       </svg>
@@ -460,8 +460,8 @@ const PRINCIPLES = [
     text: "Multiple audited signals, regular fairness checks, driver training and appeals.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <path d="M15 4v22M6 9h18" stroke="#000" strokeWidth="2" strokeLinecap="round" />
-        <path d="M6 9l-3.5 7h7z M24 9l-3.5 7h7z" stroke="#276EF1" strokeWidth="2" fill="none" strokeLinejoin="round" />
+        <path d="M15 4v22M6 9h18" stroke="#0D1827" strokeWidth="2" strokeLinecap="round" />
+        <path d="M6 9l-3.5 7h7z M24 9l-3.5 7h7z" stroke="#2563EB" strokeWidth="2" fill="none" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -471,7 +471,7 @@ const PRINCIPLES = [
     text: "Automatic sharing only after you set it up, with per trip override and expiring links.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <rect x="4" y="9" width="22" height="12" rx="6" stroke="#000" strokeWidth="2" />
+        <rect x="4" y="9" width="22" height="12" rx="6" stroke="#0D1827" strokeWidth="2" />
         <circle cx="20" cy="15" r="4" fill="#06C167" />
       </svg>
     ),
@@ -482,7 +482,7 @@ const PRINCIPLES = [
     text: "Well lit, staffed places only. No unsafe area labels, no public risk maps.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <path d="M15 26s-9-7.2-9-13.6A9 9 0 0115 4a9 9 0 019 8.4C24 18.8 15 26 15 26z" stroke="#000" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M15 26s-9-7.2-9-13.6A9 9 0 0115 4a9 9 0 019 8.4C24 18.8 15 26 15 26z" stroke="#0D1827" strokeWidth="2" strokeLinejoin="round" />
         <path d="M11 12.5h8" stroke="#DE1135" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     ),
@@ -493,8 +493,8 @@ const PRINCIPLES = [
     text: "Tracking links live for the trip, 30 minutes after a safe arrival, and 12 hours only when there is no response.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <circle cx="13" cy="15" r="9" stroke="#000" strokeWidth="2" />
-        <path d="M13 9.5V15l3.6 2.4" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="13" cy="15" r="9" stroke="#0D1827" strokeWidth="2" />
+        <path d="M13 9.5V15l3.6 2.4" stroke="#0D1827" strokeWidth="2" strokeLinecap="round" />
         <path d="M22 8l4 4m0-4l-4 4" stroke="#F6BC2F" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     ),
@@ -505,9 +505,9 @@ const PRINCIPLES = [
     text: "Anyone can turn SafeRide Priority on. The Female rider switch is optional and self declared, never guessed.",
     icon: (
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <circle cx="10" cy="10" r="4" stroke="#000" strokeWidth="2" />
-        <circle cx="21" cy="11" r="3.2" stroke="#000" strokeWidth="2" />
-        <path d="M3.5 24c.9-4.4 3.5-6.6 6.5-6.6s5.6 2.2 6.5 6.6M18 20.5c.8-2 2.2-3 3.8-3 1.9 0 3.5 1.4 4.2 4" stroke="#276EF1" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="10" cy="10" r="4" stroke="#0D1827" strokeWidth="2" />
+        <circle cx="21" cy="11" r="3.2" stroke="#0D1827" strokeWidth="2" />
+        <path d="M3.5 24c.9-4.4 3.5-6.6 6.5-6.6s5.6 2.2 6.5 6.6M18 20.5c.8-2 2.2-3 3.8-3 1.9 0 3.5 1.4 4.2 4" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -551,9 +551,9 @@ function PreRideCheckScene() {
     >
       <defs>
         <linearGradient id="whysky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#060D1F" />
-          <stop offset=".6" stopColor="#0E2250" />
-          <stop offset="1" stopColor="#1B3D8F" />
+          <stop offset="0" stopColor="#0D1827" />
+          <stop offset=".6" stopColor="#1D2A44" />
+          <stop offset="1" stopColor="#1E6091" />
         </linearGradient>
         <clipPath id="whyWinR"><rect x="67" y="36" width="26" height="21" rx="3" /></clipPath>
         <clipPath id="whyWinF"><rect x="100" y="36" width="29" height="21" rx="3" /></clipPath>
@@ -564,9 +564,9 @@ function PreRideCheckScene() {
       <circle cx="180" cy="28" r="1.6" fill="#fff" opacity=".5" style={{ animation: "blink 4.4s .8s ease infinite" }} />
       <circle cx="300" cy="52" r="1.8" fill="#fff" opacity=".5" style={{ animation: "blink 3.9s 1.4s ease infinite" }} />
       {/* skyline */}
-      <rect x="250" y="96" width="54" height="130" fill="#122A63" />
-      <rect x="316" y="76" width="66" height="150" fill="#173377" />
-      <rect x="394" y="110" width="40" height="116" fill="#122A63" />
+      <rect x="250" y="96" width="54" height="130" fill="#1E6091" fillOpacity=".32" />
+      <rect x="316" y="76" width="66" height="150" fill="#1E6091" fillOpacity=".55" />
+      <rect x="394" y="110" width="40" height="116" fill="#1E6091" fillOpacity=".32" />
       <g fill="#F6BC2F">
         <rect x="326" y="92" width="8" height="7" /><rect x="344" y="92" width="8" height="7" />
         <rect x="326" y="128" width="8" height="7" /><rect x="360" y="112" width="8" height="7" />
@@ -574,7 +574,7 @@ function PreRideCheckScene() {
         <rect x="402" y="126" width="7" height="6" />
       </g>
       {/* road */}
-      <rect x="0" y="226" width="440" height="74" fill="#0B1220" />
+      <rect x="0" y="226" width="440" height="74" fill="#0D1827" />
       <path d="M14 264 H440" stroke="#F6F6F6" strokeWidth="3" strokeDasharray="20 16" opacity=".7" style={{ animation: "routedash 1.3s linear infinite" }} />
 
       {/* the same Uber cab as the top of the page, facing the other way,
@@ -582,50 +582,50 @@ function PreRideCheckScene() {
       <g transform="translate(432 158) scale(-0.92 0.92)">
         <ellipse cx="96" cy="95" rx="76" ry="4" fill="#000" opacity=".2" />
         <rect x="86" y="20" width="34" height="13" rx="4.5" fill="#FFFFFF" />
-        <text x="103" y="29.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#000" fontFamily="Helvetica,Arial" transform="scale(-1 1)" style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}>Uber</text>
-        <rect x="101" y="32.5" width="4" height="4" fill="#0A0D13" />
-        <path d="M22 82 V68 c0-5.5 3.8-10 9.2-11 l15.5-2.8 15.5-16.5 c3.2-3.4 7.7-5.4 12.4-5.4 h47.8 c4.7 0 9.2 2 12.4 5.4 L150 53.8 l16 2.6 c5.3 .9 9 5.4 9 10.8 V82 z" fill="#0A0D13" />
-        <path d="M64.5 54 L77 40.5 c2-2.2 4.8-3.4 7.8-3.4 h9 V54 z" fill="#1C2534" />
-        <path d="M100 36.6 h12.6 c3 0 5.8 1.2 7.8 3.4 L132 53.5 132 54 H100 z" fill="#1C2534" />
+        <text x="103" y="29.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0D1827" fontFamily="Helvetica,Arial" transform="scale(-1 1)" style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}>Uber</text>
+        <rect x="101" y="32.5" width="4" height="4" fill="#0D1827" />
+        <path d="M22 82 V68 c0-5.5 3.8-10 9.2-11 l15.5-2.8 15.5-16.5 c3.2-3.4 7.7-5.4 12.4-5.4 h47.8 c4.7 0 9.2 2 12.4 5.4 L150 53.8 l16 2.6 c5.3 .9 9 5.4 9 10.8 V82 z" fill="#0D1827" />
+        <path d="M64.5 54 L77 40.5 c2-2.2 4.8-3.4 7.8-3.4 h9 V54 z" fill="#1D2A44" />
+        <path d="M100 36.6 h12.6 c3 0 5.8 1.2 7.8 3.4 L132 53.5 132 54 H100 z" fill="#1D2A44" />
         <g clipPath="url(#whyWinR)">
           <rect x="70" y="50" width="17" height="10" rx="3" fill="#0E8345" />
           <circle cx="79" cy="45" r="5.6" fill="#E8B08A" />
-          <path d="M72.6 44.5 a6.4 6.4 0 0112.8 0 v2.2 h-2.4 v-2.8 a4 4 0 00-8 0 v2.8 h-2.4 z" fill="#1F1F1F" />
-          <rect x="72" y="44" width="2.8" height="7" rx="1.4" fill="#1F1F1F" />
-          <rect x="83.4" y="44" width="2.8" height="7" rx="1.4" fill="#1F1F1F" />
+          <path d="M72.6 44.5 a6.4 6.4 0 0112.8 0 v2.2 h-2.4 v-2.8 a4 4 0 00-8 0 v2.8 h-2.4 z" fill="#0D1827" />
+          <rect x="72" y="44" width="2.8" height="7" rx="1.4" fill="#0D1827" />
+          <rect x="83.4" y="44" width="2.8" height="7" rx="1.4" fill="#0D1827" />
         </g>
         <g clipPath="url(#whyWinF)">
-          <rect x="104" y="50" width="18" height="10" rx="3" fill="#16264A" />
+          <rect x="104" y="50" width="18" height="10" rx="3" fill="#1E6091" />
           <circle cx="112" cy="45" r="5.6" fill="#C68B62" />
-          <path d="M105.8 45 a6.3 6.3 0 0112.5 0 v1 h-12.5 z" fill="#276EF1" />
-          <rect x="111" y="43.6" width="9.5" height="2.4" rx="1.2" fill="#175BDC" />
+          <path d="M105.8 45 a6.3 6.3 0 0112.5 0 v1 h-12.5 z" fill="#2563EB" />
+          <rect x="111" y="43.6" width="9.5" height="2.4" rx="1.2" fill="#1E6091" />
           <circle cx="112" cy="41" r="1.4" fill="#FFFFFF" />
           <rect x="117" y="51.5" width="8" height="3" rx="1.5" fill="#C68B62" />
           <circle cx="126.5" cy="53" r="4.6" fill="none" stroke="#4A5568" strokeWidth="2" />
         </g>
-        <path d="M96.5 57 v21" stroke="#1B2330" strokeWidth="1.6" />
-        <rect x="84" y="61.5" width="9" height="2.6" rx="1.3" fill="#2B3648" />
-        <rect x="102" y="61.5" width="9" height="2.6" rx="1.3" fill="#2B3648" />
+        <path d="M96.5 57 v21" stroke="#1D2A44" strokeWidth="1.6" />
+        <rect x="84" y="61.5" width="9" height="2.6" rx="1.3" fill="#2E426B" />
+        <rect x="102" y="61.5" width="9" height="2.6" rx="1.3" fill="#2E426B" />
         <rect x="88" y="56" width="10" height="3.4" rx="1.7" fill="#0E8345" />
         <circle cx="99.5" cy="57.6" r="2.2" fill="#E8B08A" />
-        <rect x="131" y="46.5" width="5.5" height="3.4" rx="1.6" fill="#0A0D13" />
-        <rect x="130" y="49.5" width="2" height="4" fill="#0A0D13" />
-        <path d="M28 78 H166" stroke="#1B2330" strokeWidth="1.6" />
+        <rect x="131" y="46.5" width="5.5" height="3.4" rx="1.6" fill="#0D1827" />
+        <rect x="130" y="49.5" width="2" height="4" fill="#0D1827" />
+        <path d="M28 78 H166" stroke="#1D2A44" strokeWidth="1.6" />
         <rect x="169" y="60" width="6" height="6.5" rx="2" fill="#FFF7DE" />
         <rect x="20" y="60" width="5.5" height="6.5" rx="2" fill="#DE1135" />
         <g>
-          <circle cx="52" cy="84" r="13" fill="#05070B" />
+          <circle cx="52" cy="84" r="13" fill="#0D1827" />
           <circle cx="52" cy="84" r="6.8" fill="#8A96A6" />
-          <rect x="51" y="77.5" width="2" height="13" rx="1" fill="#05070B" />
-          <rect x="45.5" y="83" width="13" height="2" rx="1" fill="#05070B" />
-          <circle cx="52" cy="84" r="1.8" fill="#05070B" />
+          <rect x="51" y="77.5" width="2" height="13" rx="1" fill="#0D1827" />
+          <rect x="45.5" y="83" width="13" height="2" rx="1" fill="#0D1827" />
+          <circle cx="52" cy="84" r="1.8" fill="#0D1827" />
         </g>
         <g>
-          <circle cx="142" cy="84" r="13" fill="#05070B" />
+          <circle cx="142" cy="84" r="13" fill="#0D1827" />
           <circle cx="142" cy="84" r="6.8" fill="#8A96A6" />
-          <rect x="141" y="77.5" width="2" height="13" rx="1" fill="#05070B" />
-          <rect x="135.5" y="83" width="13" height="2" rx="1" fill="#05070B" />
-          <circle cx="142" cy="84" r="1.8" fill="#05070B" />
+          <rect x="141" y="77.5" width="2" height="13" rx="1" fill="#0D1827" />
+          <rect x="135.5" y="83" width="13" height="2" rx="1" fill="#0D1827" />
+          <circle cx="142" cy="84" r="1.8" fill="#0D1827" />
         </g>
       </g>
 
@@ -638,9 +638,9 @@ function PreRideCheckScene() {
 
       {/* the rider's phone with the pre-ride checklist, rows popping in order */}
       <g>
-        <rect x="34" y="76" width="112" height="180" rx="16" fill="#05070B" />
+        <rect x="34" y="76" width="112" height="180" rx="16" fill="#0D1827" />
         <rect x="40" y="84" width="100" height="164" rx="11" fill="#FFFFFF" />
-        <rect x="50" y="94" width="58" height="8" rx="4" fill="#111" />
+        <rect x="50" y="94" width="58" height="8" rx="4" fill="#0D1827" />
         {[
           [112, "trip reviewed", 0.4],
           [140, "drop point set", 1.0],
@@ -654,7 +654,7 @@ function PreRideCheckScene() {
           </g>
         ))}
         <g style={pop(2.2)}>
-          <rect x="48" y="198" width="84" height="20" rx="8" fill="#0A0D13" />
+          <rect x="48" y="198" width="84" height="20" rx="8" fill="#0D1827" />
           <text x="90" y="211" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#fff" fontFamily="Helvetica,Arial">ready to board</text>
         </g>
       </g>

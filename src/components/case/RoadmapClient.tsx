@@ -24,7 +24,7 @@ export default function RoadmapClient() {
           <RoadFigure labels={ROADMAP.map((h) => h.label)} active={active} onSelect={pick} />
         </div>
         {/* phones read the road top to bottom */}
-        <div className="relative overflow-hidden rounded-xl bg-[#111] px-4 py-5 sm:hidden">
+        <div className="relative overflow-hidden rounded-xl bg-[#0D1827] px-4 py-5 sm:hidden">
           <span
             className="absolute inset-y-5 left-1/2 w-0 -translate-x-1/2 border-l-2 border-dashed border-[#F6BC2F]"
             aria-hidden="true"
@@ -70,7 +70,7 @@ export default function RoadmapClient() {
               >
                 <GlowCard
                   className={`flex h-full flex-col rounded-2xl border bg-white p-5 transition-all duration-300 ${
-                    on ? "border-brand shadow-[0_12px_32px_rgba(39,110,241,.16)]" : "border-line"
+                    on ? "border-brand shadow-[0_12px_32px_rgba(37,99,235,.16)]" : "border-line"
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">

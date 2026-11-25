@@ -300,7 +300,7 @@ export function Squad() {
       />
       <Carousel minWidth={270} ariaLabel="The squad">
         {SQUAD.map((r, i) => (
-          <GlowCard key={r.role} className={`flex h-full flex-col rounded-2xl border p-5 ${i === 0 ? "border-brand bg-[rgba(39,110,241,.04)]" : "border-line bg-white"}`}>
+          <GlowCard key={r.role} className={`flex h-full flex-col rounded-2xl border p-5 ${i === 0 ? "border-brand bg-[rgba(37,99,235,.04)]" : "border-line bg-white"}`}>
             <div className="text-[14.5px] font-extrabold tracking-[-0.2px]">{r.role}</div>
             <p className="m-0 mt-1.5 text-[13px] leading-[1.5] text-ink-soft">{r.covers}</p>
             <div className={`mt-auto pt-3 text-[12.5px] leading-[1.5] ${i === 0 ? "font-semibold text-brand" : "text-ink-faint"}`}>{r.source}</div>

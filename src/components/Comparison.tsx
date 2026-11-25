@@ -110,7 +110,7 @@ export default function Comparison() {
         >
           <span
             className="relative h-9 w-[64px] rounded-full transition-colors duration-300"
-            style={{ background: on ? "#276EF1" : "#D8DCE0" }}
+            style={{ background: on ? "#2563EB" : "#D8DCE0" }}
           >
             <span
               className="absolute top-1 flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,.3)] transition-[left] duration-300"
@@ -119,7 +119,7 @@ export default function Comparison() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 {on ? (
                   <>
-                    <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#276EF1" />
+                    <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#2563EB" />
                     <path d="M8.7 12l2.3 2.3 4.3-4.6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </>
                 ) : (
@@ -130,7 +130,7 @@ export default function Comparison() {
           </span>
           <span className="text-[15px] font-extrabold">
             SafeRide Priority{" "}
-            <span style={{ color: on ? "#276EF1" : "#9AA0A6" }}>{on ? "ON" : "OFF"}</span>
+            <span style={{ color: on ? "#2563EB" : "#9AA0A6" }}>{on ? "ON" : "OFF"}</span>
           </span>
         </button>
         <span
@@ -157,7 +157,7 @@ export default function Comparison() {
             className="grid items-center gap-x-6 gap-y-2 rounded-2xl border border-line p-4 transition-colors duration-300 [grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))] md:p-5"
             style={{
               borderColor: on ? "#C7D9FB" : "#E2E2E2",
-              background: on ? "rgba(39,110,241,.03)" : "#FFFFFF",
+              background: on ? "rgba(37,99,235,.03)" : "#FFFFFF",
             }}
           >
             <div className="text-sm font-extrabold tracking-[-.2px]">{r.label}</div>
@@ -176,7 +176,7 @@ export default function Comparison() {
                   <OffIcon kind={r.offIcon} />
                 </span>
               )}
-              <span className="text-[13.5px] leading-[1.55]" style={{ color: on ? "#111" : "#545454" }}>
+              <span className="text-[13.5px] leading-[1.55]" style={{ color: on ? "#0D1827" : "#545454" }}>
                 {on ? r.on : r.off}
               </span>
             </div>

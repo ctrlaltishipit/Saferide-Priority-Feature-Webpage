@@ -14,6 +14,7 @@ import {
 } from "@/server/rules";
 import type { CircleInfo } from "./PhoneApp";
 import { CityMapLayers, CityMapMarkers, MAP_ROUTE_PATH } from "./CityMap";
+import { Logo } from "../ui";
 
 /* The contact's side of the share. Three views inside one phone:
    1) the SMS that lands when the rider saves her Safety Circle
@@ -134,7 +135,7 @@ export default function ContactView({
     <a
       href={`tel:${number.replace(/\s/g, "")}`}
       className={`flex items-center justify-center gap-2 rounded-[10px] p-3 text-center text-[13px] font-bold ${
-        dark ? "bg-[#111] text-white" : "border-[1.5px] border-[#D8DCE0]"
+        dark ? "bg-[#0D1827] text-white" : "border-[1.5px] border-[#D8DCE0]"
       }`}
     >
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -145,7 +146,7 @@ export default function ContactView({
   );
 
   return (
-    <div className="relative flex h-full flex-col bg-[#F6F7F9] pt-[54px] text-[#111]" style={{ fontFamily: "-apple-system,'Helvetica Neue',system-ui,sans-serif" }}>
+    <div className="relative flex h-full flex-col bg-[#F6F7F9] pt-[54px] text-[#0D1827]" style={{ fontFamily: "-apple-system,'Helvetica Neue',system-ui,sans-serif" }}>
       {onExit && (
         <div className="flex flex-none px-3 pb-2 pt-0.5">
           <button
@@ -164,8 +165,8 @@ export default function ContactView({
         <>
           {/* messages header */}
           <div className="flex flex-none flex-col items-center border-b border-[#E5E7EB] bg-[#FBFBFD] pb-2.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#8A96A6] text-[16px] font-bold text-white">
-              SR
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0D1827]">
+              <Logo size={26} />
             </div>
             <div className="mt-1 text-[12.5px] font-semibold">SafeRide Priority</div>
             <div className="text-[10.5px] text-[#8A8A8E]">SMS · {contactName}&apos;s phone</div>
@@ -177,7 +178,7 @@ export default function ContactView({
                 line.includes(TRACKING_URL) ? (
                   <div key={i}>
                     Track the trip live:{" "}
-                    <button type="button" onClick={() => setView("track")} className="font-semibold text-[#007AFF] underline">
+                    <button type="button" onClick={() => setView("track")} className="font-semibold text-[#2563EB] underline">
                       {TRACKING_URL}
                     </button>{" "}
                     (mock)
@@ -216,7 +217,7 @@ export default function ContactView({
           <div className="flex flex-none items-center gap-2.5 border-b border-[#E5E7EB] bg-white px-3.5 pb-3 pt-1.5">
             <button type="button" onClick={() => setView("sms")} aria-label="Back to SMS" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#F3F3F3]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path d="M15 5l-7 7 7 7" stroke="#111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M15 5l-7 7 7 7" stroke="#0D1827" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <div className="min-w-0 flex-1">
@@ -238,21 +239,21 @@ export default function ContactView({
             <svg viewBox="0 0 402 250" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" aria-label="Live map: the car moves from the pickup, past the chosen safer anchor, to the drop">
               <CityMapLayers />
               <path d={MAP_ROUTE_PATH} fill="none" stroke="#C9CED4" strokeWidth="4" strokeLinecap="round" />
-              <path d={MAP_ROUTE_PATH} fill="none" stroke="#276EF1" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray={`${progress} 1`} />
+              <path d={MAP_ROUTE_PATH} fill="none" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray={`${progress} 1`} />
               <CityMapMarkers />
               {/* pickup */}
               <g aria-label={`Pickup: ${pickup}`}>
-                <circle cx={ROUTE[0][0]} cy={ROUTE[0][1]} r="7" fill="#000" stroke="#fff" strokeWidth="2" />
+                <circle cx={ROUTE[0][0]} cy={ROUTE[0][1]} r="7" fill="#0D1827" stroke="#fff" strokeWidth="2" />
                 <rect x={Math.min(Math.max(ROUTE[0][0] - 4, 4), 402 - 124)} y={ROUTE[0][1] - 30} width="120" height="15" rx="7.5" fill="#FFFFFF" opacity=".94" />
-                <text x={Math.min(Math.max(ROUTE[0][0] - 4, 4), 402 - 124) + 60} y={ROUTE[0][1] - 19} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#111" fontFamily="Helvetica,Arial">
+                <text x={Math.min(Math.max(ROUTE[0][0] - 4, 4), 402 - 124) + 60} y={ROUTE[0][1] - 19} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0D1827" fontFamily="Helvetica,Arial">
                   pickup · {pickup.length > 16 ? `${pickup.slice(0, 15)}…` : pickup}
                 </text>
               </g>
               {/* drop */}
               <g aria-label={`Drop: ${destination}`}>
-                <rect x={ROUTE[ROUTE.length - 1][0] - 6} y={ROUTE[ROUTE.length - 1][1] - 6} width="12" height="12" rx="2" fill="#000" stroke="#fff" strokeWidth="2" />
+                <rect x={ROUTE[ROUTE.length - 1][0] - 6} y={ROUTE[ROUTE.length - 1][1] - 6} width="12" height="12" rx="2" fill="#0D1827" stroke="#fff" strokeWidth="2" />
                 <rect x={Math.min(Math.max(ROUTE[ROUTE.length - 1][0] - 100, 4), 402 - 108)} y={ROUTE[ROUTE.length - 1][1] + 12} width="104" height="15" rx="7.5" fill="#FFFFFF" opacity=".94" />
-                <text x={Math.min(Math.max(ROUTE[ROUTE.length - 1][0] - 100, 4), 402 - 108) + 52} y={ROUTE[ROUTE.length - 1][1] + 23} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#111" fontFamily="Helvetica,Arial">
+                <text x={Math.min(Math.max(ROUTE[ROUTE.length - 1][0] - 100, 4), 402 - 108) + 52} y={ROUTE[ROUTE.length - 1][1] + 23} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0D1827" fontFamily="Helvetica,Arial">
                   {anchor ? "drop area" : "drop"} · {destination.length > 14 ? `${destination.slice(0, 13)}…` : destination}
                 </text>
               </g>
@@ -267,8 +268,8 @@ export default function ContactView({
                 </g>
               )}
               <g transform={`translate(${cx} ${cy})`}>
-                <circle r="16" fill="rgba(39,110,241,.25)" style={{ animation: "softpulse 1.8s ease infinite" }} />
-                <circle r="10" fill="#276EF1" />
+                <circle r="16" fill="rgba(37,99,235,.25)" style={{ animation: "softpulse 1.8s ease infinite" }} />
+                <circle r="10" fill="#2563EB" />
                 <path d="M-5 2.5 l1.4-4.2 a1.8 1.8 0 011.7-1.3 h3.8 a1.8 1.8 0 011.7 1.3 L5 2.5 v3 h-1.6 v-1.2 h-6.8 V5.5 H-5 z" fill="#fff" />
               </g>
             </svg>
@@ -280,7 +281,7 @@ export default function ContactView({
                 : `${outstation ? etaNow : `${etaLeft} min`} to ${dropShort}`}
             </div>
             {outstation && (
-              <div className="absolute right-3 top-3 rounded-full bg-[#16264A] px-2.5 py-1.5 text-[10px] font-bold text-[#8FB0FF] shadow-[0_2px_8px_rgba(0,0,0,.2)]">
+              <div className="absolute right-3 top-3 rounded-full bg-[#1D2A44] px-2.5 py-1.5 text-[10px] font-bold text-[#8FB0FF] shadow-[0_2px_8px_rgba(0,0,0,.2)]">
                 OUTSTATION
               </div>
             )}
@@ -319,7 +320,7 @@ export default function ContactView({
                     </div>
                     {i < arr.length - 1 && (
                       <svg width="14" height="10" viewBox="0 0 14 10" className="flex-none" aria-hidden="true">
-                        <path d="M0 5h11m-4-4l4 4-4 4" stroke={progress >= arr[i + 1].at - 0.02 ? "#276EF1" : "#C9CED4"} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M0 5h11m-4-4l4 4-4 4" stroke={progress >= arr[i + 1].at - 0.02 ? "#2563EB" : "#C9CED4"} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     )}
                   </li>
@@ -338,7 +339,7 @@ export default function ContactView({
             )}
             <div className="rounded-2xl border border-[#E5E7EB] bg-white p-3.5">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#111] text-[13.5px] font-bold text-white">
+                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#0D1827] text-[13.5px] font-bold text-white">
                   {driver.initials}
                 </span>
                 <div className="flex-1">
@@ -391,7 +392,7 @@ export default function ContactView({
           <div className="flex flex-none items-center gap-2.5 border-b border-[#E5E7EB] bg-white px-3.5 pb-3 pt-1.5">
             <button type="button" onClick={() => setView("track")} aria-label="Back to tracking" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#F3F3F3]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path d="M15 5l-7 7 7 7" stroke="#111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M15 5l-7 7 7 7" stroke="#0D1827" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <div className="min-w-0 flex-1">
@@ -426,7 +427,7 @@ export default function ContactView({
             <div className="mt-3 rounded-2xl border border-[#E5E7EB] bg-white p-3.5">
               <div className="mb-2 text-[11px] font-bold tracking-[1px] text-ink-faint">DRIVER</div>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#111] text-[13px] font-bold text-white">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#0D1827] text-[13px] font-bold text-white">
                   {driver.initials}
                 </span>
                 <div className="flex-1">

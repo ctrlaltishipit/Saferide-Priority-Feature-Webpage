@@ -8,19 +8,19 @@ const svgProps = { viewBox: "0 0 160 84", className: "h-[78px] w-[82%]", "aria-h
 const VISUALS: ReactNode[] = [
   // 1 · booking form
   <svg key="v1" {...svgProps}>
-    <rect x="6" y="14" width="104" height="20" rx="10" fill="#1C1C1C" />
+    <rect x="6" y="14" width="104" height="20" rx="10" fill="#1D2A44" />
     <circle cx="18" cy="24" r="4" fill="#fff" />
-    <rect x="30" y="20" width="60" height="8" rx="4" fill="#3A3A3A" />
-    <rect x="6" y="44" width="104" height="20" rx="10" fill="#1C1C1C" />
+    <rect x="30" y="20" width="60" height="8" rx="4" fill="#2E426B" />
+    <rect x="6" y="44" width="104" height="20" rx="10" fill="#1D2A44" />
     <rect x="14" y="50" width="8" height="8" fill="#fff" />
-    <rect x="30" y="50" width="48" height="8" rx="4" fill="#3A3A3A" />
-    <rect x="122" y="24" width="34" height="18" rx="9" fill="#276EF1" />
+    <rect x="30" y="50" width="48" height="8" rx="4" fill="#2E426B" />
+    <rect x="122" y="24" width="34" height="18" rx="9" fill="#2563EB" />
     <circle cx="147" cy="33" r="7" fill="#fff" />
-    <rect x="122" y="52" width="34" height="6" rx="3" fill="#3A3A3A" />
+    <rect x="122" y="52" width="34" height="6" rx="3" fill="#2E426B" />
   </svg>,
   // 2 · gauge
   <svg key="v2" {...svgProps}>
-    <path d="M30 66 A50 50 0 01130 66" fill="none" stroke="#2A2A2A" strokeWidth="10" strokeLinecap="round" />
+    <path d="M30 66 A50 50 0 01130 66" fill="none" stroke="#1D2A44" strokeWidth="10" strokeLinecap="round" />
     <path d="M30 66 A50 50 0 0180 18" fill="none" stroke="#06C167" strokeWidth="10" strokeLinecap="round" />
     <path d="M80 18 A50 50 0 01116 32" fill="none" stroke="#F6BC2F" strokeWidth="10" strokeLinecap="round" />
     <g style={{ transformOrigin: "80px 66px", animation: "gaugeSweep 3.4s ease-in-out infinite" }}>
@@ -30,9 +30,9 @@ const VISUALS: ReactNode[] = [
   </svg>,
   // 3 · anchors map
   <svg key="v3" {...svgProps}>
-    <path d="M0 60 H160" stroke="#2A2A2A" strokeWidth="8" />
-    <path d="M60 0 V84" stroke="#2A2A2A" strokeWidth="6" />
-    <path d="M20 60 C50 56 60 40 84 34" fill="none" stroke="#276EF1" strokeWidth="3" strokeDasharray="7 6" style={{ animation: "dashflow 1.4s linear infinite" }} />
+    <path d="M0 60 H160" stroke="#1D2A44" strokeWidth="8" />
+    <path d="M60 0 V84" stroke="#1D2A44" strokeWidth="6" />
+    <path d="M20 60 C50 56 60 40 84 34" fill="none" stroke="#2563EB" strokeWidth="3" strokeDasharray="7 6" style={{ animation: "dashflow 1.4s linear infinite" }} />
     <rect x="80" y="24" width="12" height="12" fill="#fff" />
     <circle cx="118" cy="30" r="9" fill="#06C167" />
     <text x="118" y="34" textAnchor="middle" fontSize="10" fontWeight="800" fill="#00250F" fontFamily="Helvetica">1</text>
@@ -41,34 +41,34 @@ const VISUALS: ReactNode[] = [
   </svg>,
   // 4 · driver match
   <svg key="v4" {...svgProps}>
-    <rect x="8" y="16" width="66" height="52" rx="10" fill="#1C1C1C" />
-    <rect x="86" y="16" width="66" height="52" rx="10" fill="#0D1B36" stroke="#276EF1" strokeWidth="2" />
-    <circle cx="26" cy="34" r="8" fill="#3A3A3A" />
-    <rect x="40" y="28" width="26" height="6" rx="3" fill="#3A3A3A" />
-    <rect x="16" y="50" width="30" height="6" rx="3" fill="#2A2A2A" />
-    <circle cx="104" cy="34" r="8" fill="#276EF1" />
-    <rect x="118" y="28" width="26" height="6" rx="3" fill="#3E5FA8" />
-    <rect x="94" y="50" width="44" height="8" rx="4" fill="#276EF1" />
+    <rect x="8" y="16" width="66" height="52" rx="10" fill="#1D2A44" />
+    <rect x="86" y="16" width="66" height="52" rx="10" fill="#1D2A44" stroke="#2563EB" strokeWidth="2" />
+    <circle cx="26" cy="34" r="8" fill="#2E426B" />
+    <rect x="40" y="28" width="26" height="6" rx="3" fill="#2E426B" />
+    <rect x="16" y="50" width="30" height="6" rx="3" fill="#2E426B" />
+    <circle cx="104" cy="34" r="8" fill="#2563EB" />
+    <rect x="118" y="28" width="26" height="6" rx="3" fill="#1E6091" />
+    <rect x="94" y="50" width="44" height="8" rx="4" fill="#2563EB" />
   </svg>,
   // 5 · circle
   <svg key="v5" {...svgProps}>
     <circle cx="80" cy="40" r="13" fill="#fff" />
     <circle cx="30" cy="24" r="10" fill="#06C167" />
     <circle cx="132" cy="22" r="10" fill="#06C167" />
-    <circle cx="120" cy="64" r="10" fill="#2A2A2A" />
+    <circle cx="120" cy="64" r="10" fill="#1D2A44" />
     <path d="M42 30 L67 37" stroke="#06C167" strokeWidth="2.5" strokeDasharray="5 5" style={{ animation: "dashflow 1.3s linear infinite" }} />
     <path d="M122 26 L93 36" stroke="#06C167" strokeWidth="2.5" strokeDasharray="5 5" style={{ animation: "dashflow 1.3s linear infinite" }} />
-    <path d="M112 58 L92 47" stroke="#3A3A3A" strokeWidth="2.5" strokeDasharray="5 5" />
+    <path d="M112 58 L92 47" stroke="#2E426B" strokeWidth="2.5" strokeDasharray="5 5" />
   </svg>,
   // 6 · on trip
   <svg key="v6" {...svgProps}>
-    <path d="M0 62 H160" stroke="#2A2A2A" strokeWidth="10" />
+    <path d="M0 62 H160" stroke="#1D2A44" strokeWidth="10" />
     <path d="M8 62 H152" stroke="#fff" strokeWidth="2.5" strokeDasharray="12 12" style={{ animation: "routedash 1.1s linear infinite" }} />
     <g style={{ animation: "floaty 4.5s ease-in-out infinite" }}>
       <rect x="52" y="34" width="52" height="20" rx="7" fill="#fff" />
       <rect x="62" y="26" width="30" height="12" rx="5" fill="#fff" />
-      <circle cx="64" cy="56" r="6" fill="#000" stroke="#fff" strokeWidth="2.5" />
-      <circle cx="92" cy="56" r="6" fill="#000" stroke="#fff" strokeWidth="2.5" />
+      <circle cx="64" cy="56" r="6" fill="#0D1827" stroke="#fff" strokeWidth="2.5" />
+      <circle cx="92" cy="56" r="6" fill="#0D1827" stroke="#fff" strokeWidth="2.5" />
     </g>
     <rect x="118" y="18" width="30" height="14" rx="7" fill="#DE1135" />
     <text x="133" y="28" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" fontFamily="Helvetica">SOS</text>
@@ -97,9 +97,9 @@ const FLOW_META = [
   { tag: "BOOKING", tagColor: "#A6A6A6", desc: "Sample Hyderabad pickup, drop and time, plus the opt-in SafeRide Priority toggle." },
   { tag: "GUIDANCE", tagColor: "#F6BC2F", desc: "A clear category chip, 2 to 4 plain reasons, a confidence meter and a Why am I seeing this panel." },
   { tag: "ANCHORS", tagColor: "#06C167", desc: "1 to 3 staffed drop points within 300 m, each with a clear reason." },
-  { tag: "MATCH", tagColor: "#276EF1", desc: "Standard vs vetted driver, with the +4 min and +₹20 trade off shown up front." },
+  { tag: "MATCH", tagColor: "#8FB0FF", desc: "Standard vs vetted driver, with the +4 min and +₹20 trade off shown up front." },
   { tag: "CONSENT", tagColor: "#06C167", desc: "Contacts, one sharing policy, explicit consent, expiring link preview." },
-  { tag: "ON TRIP", tagColor: "#DE1135", desc: "Driver card, trip PIN and live status. SOS and the full toolkit stay one tap away." },
+  { tag: "ON TRIP", tagColor: "#E5484D", desc: "Driver card, trip PIN and live status. SOS and the full toolkit stay one tap away." },
   { tag: "CLOSE LOOP", tagColor: "#06C167", desc: "A gentle Did you reach safely check. Tiered, neutral, never an automatic emergency alert." },
 ];
 
@@ -133,10 +133,10 @@ export default function FlowCards() {
           <button
             type="button"
             onClick={() => jumpToStep(i + 2)}
-            className="w-full flex-none rounded-[18px] border border-[#2A2A2A] bg-[#111111] p-4 text-left shadow-[0_-14px_34px_rgba(0,0,0,.6)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-[0_18px_40px_rgba(39,110,241,.18)] sm:w-[min(78vw,270px)] sm:snap-start sm:p-5 sm:shadow-none"
+            className="w-full flex-none rounded-[18px] border border-[#2E426B] bg-[#1D2A44] p-4 text-left shadow-[0_-14px_34px_rgba(0,0,0,.6)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-[0_18px_40px_rgba(37,99,235,.18)] sm:w-[min(78vw,270px)] sm:snap-start sm:p-5 sm:shadow-none"
           >
             <div className="mb-3.5 flex items-center justify-between">
-              <span className="text-[34px] font-extrabold tracking-[-1.5px] text-[#333333]">
+              <span className="text-[34px] font-extrabold tracking-[-1.5px] text-[#2E426B]">
                 0{i + 1}
               </span>
               <span
@@ -153,7 +153,7 @@ export default function FlowCards() {
             <div className="mt-[5px] text-[12.5px] leading-[1.5] text-[#A6A6A6]">
               {FLOW_META[i].desc}
             </div>
-            <div className="mt-3 text-xs font-bold text-brand">Open this step ↓</div>
+            <div className="mt-3 text-xs font-bold text-[#8FB0FF]">Open this step ↓</div>
           </button>
           </div>
         ))}

@@ -453,7 +453,7 @@ export const PERSONAS: Persona[] = [
     tonight: "12:15 AM after a release night. Tired, alone, phone at 20%.",
     workaround: "Checks the rating. Calls a friend. Shares the trip by hand. Asks for a visible gate.",
     job: "When I book late at night, help me choose safely without vetting every driver, route and drop point myself.",
-    accent: "#276EF1",
+    accent: "#2563EB",
   },
   {
     name: "Sneha, 22",

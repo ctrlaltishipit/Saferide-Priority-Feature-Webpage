@@ -29,7 +29,7 @@ export default function Nav() {
         scrolled ? "shadow-[0_10px_30px_rgba(0,0,0,.35)]" : ""
       }`}
       style={{
-        background: "rgba(0,0,0,.88)",
+        background: "rgba(13,24,39,.94)",
         backdropFilter: "blur(14px) saturate(160%)",
         WebkitBackdropFilter: "blur(14px) saturate(160%)",
       }}
@@ -39,8 +39,8 @@ export default function Nav() {
         <a href="#top" className="flex items-center gap-1.5 text-white">
           <Logo size={22} />
           {/* eight icons plus the pill need the width on small phones, and eight names need it on small laptops */}
-          <span className="text-[13.5px] font-extrabold tracking-[-0.3px] md:hidden xl:inline xl:text-lg xl:tracking-[-0.4px]">
-            SafeRide Priority
+          <span className="text-[13.5px] font-bold tracking-[-0.3px] md:hidden xl:inline xl:text-lg xl:tracking-[-0.4px]">
+            SafeRide <span className="text-brand">Priority</span>
           </span>
         </a>
 
@@ -97,7 +97,7 @@ export default function Nav() {
           href="https://saferide-priority-app.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="col-start-3 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold text-black transition-all duration-200 hover:bg-brand hover:text-white hover:shadow-[0_6px_20px_rgba(39,110,241,.45)] md:px-4 md:text-[13px]"
+          className="col-start-3 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold text-black transition-all duration-200 hover:bg-brand hover:text-white hover:shadow-[0_6px_20px_rgba(37,99,235,.45)] md:px-4 md:text-[13px]"
         >
           <span className="md:hidden">Try the app</span>
           <span className="hidden md:inline">Try the pilot app</span>

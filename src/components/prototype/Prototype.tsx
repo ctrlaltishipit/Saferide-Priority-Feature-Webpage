@@ -114,7 +114,7 @@ export default function Prototype() {
             href="https://saferide-priority-app.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12.5px] font-bold text-black transition-all hover:bg-brand hover:text-white hover:shadow-[0_8px_24px_rgba(39,110,241,.45)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12.5px] font-bold text-black transition-all hover:bg-brand hover:text-white hover:shadow-[0_8px_24px_rgba(37,99,235,.45)]"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" strokeWidth="2" />
@@ -125,7 +125,7 @@ export default function Prototype() {
           <button
             type="button"
             onClick={startTour}
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[12.5px] font-bold text-white transition-all hover:bg-brand-dark hover:shadow-[0_8px_24px_rgba(39,110,241,.45)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[12.5px] font-bold text-white transition-all hover:bg-brand-dark hover:shadow-[0_8px_24px_rgba(37,99,235,.45)]"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" />
@@ -135,7 +135,7 @@ export default function Prototype() {
           <button
             type="button"
             onClick={() => setFullscreen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#3A3A3A] px-3.5 py-2 text-[12.5px] font-bold text-white transition-colors hover:border-brand"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#2E426B] px-3.5 py-2 text-[12.5px] font-bold text-white transition-colors hover:border-brand"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -144,7 +144,7 @@ export default function Prototype() {
           </button>
           {/* the three demo scenarios, each with a one-line meaning: a pop-up on hover, a line below on phones */}
           <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-1.5 rounded-full border border-[#2A2A2A] p-1 text-[12px] font-bold">
+            <div className="flex items-center gap-1.5 rounded-full border border-[#1D2A44] p-1 text-[12px] font-bold">
               {(["elevated", "lower", "limited-data"] as Scenario[]).map((sc) => (
                 <button
                   key={sc}
@@ -155,7 +155,7 @@ export default function Prototype() {
                   className="group relative rounded-full px-2.5 py-1.5 capitalize transition-colors"
                   style={{
                     background: scenario === sc ? "#FFFFFF" : "transparent",
-                    color: scenario === sc ? "#000000" : "#A6A6A6",
+                    color: scenario === sc ? "#0D1827" : "#A6A6A6",
                   }}
                 >
                   {sc === "limited-data" ? "Limited data" : sc}
@@ -169,7 +169,7 @@ export default function Prototype() {
               {SCENARIO_MEANING[scenario]}
             </div>
           </div>
-          <label className="flex items-center gap-1.5 rounded-full border border-[#2A2A2A] px-3 py-1.5 text-[12px] font-semibold text-[#A6A6A6]">
+          <label className="flex items-center gap-1.5 rounded-full border border-[#1D2A44] px-3 py-1.5 text-[12px] font-semibold text-[#A6A6A6]">
             Rider
             <input
               value={riderName}
@@ -187,7 +187,7 @@ export default function Prototype() {
             className="max-w-full rounded-[40px] p-[clamp(6px,1.2vw,12px)]"
             style={{
               background:
-                "radial-gradient(62% 55% at 50% 42%, rgba(39,110,241,.25), transparent 72%)",
+                "radial-gradient(62% 55% at 50% 42%, rgba(37,99,235,.25), transparent 72%)",
             }}
           >
             <PhoneScaler reserve={260}>
@@ -209,13 +209,13 @@ export default function Prototype() {
                   onClick={() => jumpToStep(1)}
                   className="flex items-center gap-2 rounded-[10px] border px-2.5 py-1.5 text-left transition-all duration-200 hover:translate-x-1 hover:border-brand"
                   style={{
-                    borderColor: active ? "#276EF1" : "#333333",
-                    background: active ? "rgba(39,110,241,.12)" : "transparent",
+                    borderColor: active ? "#2563EB" : "#2E426B",
+                    background: active ? "rgba(37,99,235,.12)" : "transparent",
                   }}
                 >
                   <span
-                    className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full border border-[#333333]"
-                    style={{ background: active ? "#276EF1" : "transparent" }}
+                    className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full border border-[#2E426B]"
+                    style={{ background: active ? "#2563EB" : "transparent" }}
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1z" fill={active ? "#fff" : "#A6A6A6"} />
@@ -242,15 +242,15 @@ export default function Prototype() {
                   onClick={() => jumpToStep(target)}
                   className="flex items-center gap-2 rounded-[10px] border px-2.5 py-1.5 text-left transition-all duration-200 hover:translate-x-1 hover:border-brand"
                   style={{
-                    borderColor: active ? "#276EF1" : "#333333",
-                    background: active ? "rgba(39,110,241,.12)" : "transparent",
+                    borderColor: active ? "#2563EB" : "#2E426B",
+                    background: active ? "rgba(37,99,235,.12)" : "transparent",
                   }}
                 >
                   <span
-                    className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full border border-[#333333] text-[11px] font-extrabold"
+                    className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full border border-[#2E426B] text-[11px] font-extrabold"
                     style={{
-                      background: done ? "#FFFFFF" : active ? "#276EF1" : "transparent",
-                      color: done ? "#000000" : active ? "#FFFFFF" : "#A6A6A6",
+                      background: done ? "#FFFFFF" : active ? "#2563EB" : "transparent",
+                      color: done ? "#0D1827" : active ? "#FFFFFF" : "#A6A6A6",
                     }}
                   >
                     {r.n}
@@ -264,7 +264,7 @@ export default function Prototype() {
             })}
             {tour !== null ? (
               <div
-                className="mt-1.5 rounded-xl border border-brand bg-[rgba(39,110,241,.1)] p-3.5"
+                className="mt-1.5 rounded-xl border border-brand bg-[rgba(37,99,235,.1)] p-3.5"
                 style={{ animation: "slideup .3s ease" }}
               >
                 <div className="mb-1 flex items-center justify-between text-[10.5px] font-bold tracking-[1px] text-[#8FB0FF]">
@@ -290,7 +290,7 @@ export default function Prototype() {
                 </div>
               </div>
             ) : (
-              <div className="mt-1 rounded-lg border border-dashed border-[#333333] px-3 py-1.5 text-[10.5px] leading-[1.5] text-[#A6A6A6]">
+              <div className="mt-1 rounded-lg border border-dashed border-[#2E426B] px-3 py-1.5 text-[10.5px] leading-[1.5] text-[#A6A6A6]">
                 Scenario and rider name are tweakable in the controls above. On step 1, pick In city
                 or Outstation, and try turning the SafeRide Priority toggle off to book a standard ride. The
                 Elevated, Lower and Limited Data buttons change what the Safety Brief on step 2 says.
@@ -300,7 +300,7 @@ export default function Prototype() {
         </div>
 
         {/* ── what the Safety Circle contact sees ── */}
-        <div id="circle-view" className="mt-10 border-t border-[#2A2A2A] pt-6">
+        <div id="circle-view" className="mt-10 border-t border-[#1D2A44] pt-6">
           <div className="mb-2 text-xs font-bold tracking-[1.6px] text-[#A6A6A6]">
             SAFETY CIRCLE VIEW
           </div>
@@ -338,7 +338,7 @@ export default function Prototype() {
                 ["Trip details and calls, one tap away", "Booked route, time, progress, ETA, PIN, driver contact and the Uber helpline live behind 'View trip details'."],
                 ["Consent first, always", "The SMS is only sent after the rider selects contacts and ticks the consent box on step 5."],
               ].map(([t, d]) => (
-                <div key={t} className="rounded-[10px] border border-[#333333] px-3 py-1.5">
+                <div key={t} className="rounded-[10px] border border-[#2E426B] px-3 py-1.5">
                   <div className="text-[12.5px] font-bold text-white">{t}</div>
                   <div className="text-[10.5px] leading-[1.45] text-[#A6A6A6]">{d}</div>
                 </div>

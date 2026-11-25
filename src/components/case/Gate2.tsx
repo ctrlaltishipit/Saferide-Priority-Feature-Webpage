@@ -37,7 +37,7 @@ export function OptionsWeighed() {
             key={o.name}
             delay={i * 0.05}
             className={`grid gap-3 rounded-2xl border p-5 sm:grid-cols-[1.4fr_repeat(4,1fr)] sm:items-start ${
-              o.winner ? "border-brand bg-[rgba(39,110,241,.04)]" : "border-line bg-white"
+              o.winner ? "border-brand bg-[rgba(37,99,235,.04)]" : "border-line bg-white"
             }`}
           >
             <div>
@@ -176,11 +176,11 @@ function Chain() {
   return (
     <svg viewBox="0 0 620 84" className="block h-auto w-full max-w-[720px]" aria-hidden="true">
       <path d="M40 34 H580" stroke="#E2E2E2" strokeWidth="2" />
-      <path d="M40 34 H580" stroke="#276EF1" strokeWidth="2" strokeDasharray="6 8" style={{ animation: "dashflow 1.6s linear infinite" }} />
+      <path d="M40 34 H580" stroke="#2563EB" strokeWidth="2" strokeDasharray="6 8" style={{ animation: "dashflow 1.6s linear infinite" }} />
       {nodes.map((n, i) => (
         <g key={n.label}>
-          <circle cx={n.x} cy="34" r="16" fill={i === 3 ? "#000" : "#fff"} stroke={i === 3 ? "#000" : "#276EF1"} strokeWidth="2" />
-          <text x={n.x} y="39" textAnchor="middle" fontSize="13" fontWeight="800" fill={i === 3 ? "#fff" : "#276EF1"} fontFamily="Helvetica,Arial">
+          <circle cx={n.x} cy="34" r="16" fill={i === 3 ? "#0D1827" : "#fff"} stroke={i === 3 ? "#0D1827" : "#2563EB"} strokeWidth="2" />
+          <text x={n.x} y="39" textAnchor="middle" fontSize="13" fontWeight="800" fill={i === 3 ? "#fff" : "#2563EB"} fontFamily="Helvetica,Arial">
             {i + 1}
           </text>
           <text x={n.x} y="74" textAnchor="middle" fontSize="13" fontWeight="700" fill="#545454" fontFamily="Helvetica,Arial">
@@ -208,7 +208,7 @@ export function HowWeGotHere() {
         {INSIGHTS.map((it, i) => (
           <Reveal key={it.screen.label + i} delay={Math.min(i * 0.05, 0.25)} className="flex h-full flex-col rounded-2xl border border-line bg-white p-5">
             <div className="flex items-center gap-2 text-brand">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(39,110,241,.1)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(37,99,235,.1)]">
                 <Glyph name={it.glyph} size={16} />
               </span>
               <span className="text-[11px] font-bold tracking-[1.6px]">INSIGHT {i + 1}</span>

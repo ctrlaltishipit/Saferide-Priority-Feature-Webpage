@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { MARK_DASHES, MARK_ISLAND, MARK_LEFT, MARK_RATIO, MARK_RIGHT, MARK_TONES, MARK_VIEWBOX } from "./brandMark";
 
 /* Scroll-reveal wrapper: adds .in when the element enters the viewport. */
 export function Reveal({
@@ -58,19 +59,22 @@ export function Reveal({
   );
 }
 
-/* SafeRide Priority shield logomark. */
-export function Logo({ size = 26 }: { size?: number }) {
+/* SafeRide Priority logomark. `size` is the rendered height; `tone` picks
+   the artwork for the ground it sits on ("dark" for dark grounds). */
+export function Logo({ size = 26, tone = "dark", className }: { size?: number; tone?: "dark" | "light"; className?: string }) {
+  const c = MARK_TONES[tone];
   return (
-    <svg width={size} height={size} viewBox="0 0 190 190" aria-hidden="true">
-      <rect x="15" y="15" width="160" height="160" rx="38" fill="#FFFFFF" />
-      <path
-        d="M95 45 l38 15 v26 c0 25 -16.5 45.5 -38 55 c-21.5 -9.5 -38 -30 -38 -55 v-26 z"
-        fill="none"
-        stroke="#000"
-        strokeWidth="10"
-        strokeLinejoin="round"
-      />
-      <circle cx="102" cy="72" r="11" fill="#276EF1" />
+    <svg
+      width={Math.round(size * MARK_RATIO * 100) / 100}
+      height={size}
+      viewBox={MARK_VIEWBOX}
+      aria-hidden="true"
+      className={className ? `flex-none ${className}` : "flex-none"}
+    >
+      <path d={MARK_LEFT} fill={c.left} />
+      <path d={MARK_RIGHT} fill={c.right} />
+      <path d={MARK_ISLAND} fill={c.right} />
+      <path d={MARK_DASHES} fill={c.dash} />
     </svg>
   );
 }

@@ -27,9 +27,9 @@ export function CityMapLayers() {
 export function CityMapMarkers() {
   return (
     <>
-      <circle cx="56" cy="94" r="7" fill="#111111" />
+      <circle cx="56" cy="94" r="7" fill="#0D1827" />
       <circle cx="56" cy="94" r="3" fill="#FFFFFF" />
-      <rect x="333" y="139" width="14" height="14" fill="#111111" />
+      <rect x="333" y="139" width="14" height="14" fill="#0D1827" />
       <rect x="338" y="144" width="4" height="4" fill="#FFFFFF" />
     </>
   );

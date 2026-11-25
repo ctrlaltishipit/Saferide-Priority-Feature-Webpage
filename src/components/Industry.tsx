@@ -126,8 +126,8 @@ const RINGS: { tag: string; title: string; big: string; sub: string; text: strin
 ];
 
 const RING_R = [200, 140, 80];
-const RING_FILL = ["#E3EDFE", "#BED4FB", "#276EF1"];
-const RING_STROKE = ["#A9C7FA", "#7FA6F5", "#1D4FB8"];
+const RING_FILL = ["#E3EDFE", "#BED4FB", "#2563EB"];
+const RING_STROKE = ["#A9C7FA", "#7FA6F5", "#1E6091"];
 
 function MarketRings() {
   const [active, setActive] = useState(2);
@@ -178,9 +178,9 @@ function MarketRings() {
                     outline: "none",
                   }}
                 >
-                  <circle cx="220" cy="220" r={RING_R[i]} fill={RING_FILL[i]} stroke={on ? "#000" : RING_STROKE[i]} strokeWidth={on ? 3 : 1.5} />
+                  <circle cx="220" cy="220" r={RING_R[i]} fill={RING_FILL[i]} stroke={on ? "#0D1827" : RING_STROKE[i]} strokeWidth={on ? 3 : 1.5} />
                   {i < 2 && (
-                    <text x="220" y={220 - RING_R[i] + 34} textAnchor="middle" fontSize="14" fontWeight="800" letterSpacing="1.5" fill={i === 0 ? "#1D4FB8" : "#153E93"} fontFamily="Helvetica,Arial">
+                    <text x="220" y={220 - RING_R[i] + 34} textAnchor="middle" fontSize="14" fontWeight="800" letterSpacing="1.5" fill={i === 0 ? "#1E6091" : "#1D2A44"} fontFamily="Helvetica,Arial">
                       {ring.tag}
                     </text>
                   )}
@@ -340,7 +340,7 @@ const DOT = { 0: "bg-[#E2E2E2]", 1: "bg-caution", 2: "bg-safe" } as const;
 function CoverageStrip() {
   return (
     <Reveal className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-      <style>{`@keyframes ahaPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(39,110,241,.45); } 50% { box-shadow: 0 0 0 10px rgba(39,110,241,0); } }`}</style>
+      <style>{`@keyframes ahaPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,.45); } 50% { box-shadow: 0 0 0 10px rgba(37,99,235,0); } }`}</style>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pt-5">
         <div className="text-[11px] font-bold tracking-[1.8px] text-ink-faint">WHEN THE SAFETY WORK STARTS</div>
         <div className="text-[12px] text-ink-faint">green: full · amber: partial · grey: nothing yet</div>
@@ -350,7 +350,7 @@ function CoverageStrip() {
         <div className="grid grid-cols-[1.4fr_repeat(4,1fr)] items-end gap-2 pb-2">
           <div />
           {PHASES.map((ph) => (
-            <div key={ph.key} className={`rounded-lg px-1 py-1 text-center text-[10px] font-bold leading-tight tracking-[0.4px] sm:text-[11px] ${ph.key === "before" ? "bg-[rgba(39,110,241,.08)] text-brand" : "text-ink-faint"}`}>
+            <div key={ph.key} className={`rounded-lg px-1 py-1 text-center text-[10px] font-bold leading-tight tracking-[0.4px] sm:text-[11px] ${ph.key === "before" ? "bg-[rgba(37,99,235,.08)] text-brand" : "text-ink-faint"}`}>
               {ph.label.toUpperCase()}
             </div>
           ))}
@@ -477,7 +477,7 @@ export default function Industry() {
                     return (
                       <li key={n} className="relative flex gap-4">
                         {!last && <span className="absolute bottom-[-18px] left-[15px] top-9 border-l-2 border-dashed border-white/20" aria-hidden="true" />}
-                        <span className="relative z-[1] mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-[13px] font-extrabold text-white shadow-[0_0_0_5px_rgba(39,110,241,.16)]">
+                        <span className="relative z-[1] mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-[13px] font-extrabold text-white shadow-[0_0_0_5px_rgba(37,99,235,.16)]">
                           {n}
                         </span>
                         <p className="m-0 text-[13.5px] leading-[1.6] text-[#C9C9C9]">{f}</p>

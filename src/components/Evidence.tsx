@@ -454,7 +454,7 @@ export function ConceptOnePage() {
                   return (
                     <li key={d.k} className="relative flex gap-4">
                       {!last && <span className="absolute bottom-[-18px] left-[17px] top-10 border-l-2 border-dashed border-[#C7D9FB]" aria-hidden="true" />}
-                      <span className="relative z-[1] mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand text-white shadow-[0_0_0_5px_rgba(39,110,241,.12)]">
+                      <span className="relative z-[1] mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand text-white shadow-[0_0_0_5px_rgba(37,99,235,.12)]">
                         <Glyph name={d.glyph} />
                       </span>
                       <div className="min-w-0">
@@ -491,27 +491,27 @@ function WorryFigure() {
       {[[26, 30], [196, 44], [40, 190], [188, 186], [110, 14]].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r="1.6" fill="#8FB0FF" opacity=".7" />
       ))}
-      <circle cx="110" cy="128" r="84" fill="none" stroke="#2A3F6B" strokeWidth="1.5" strokeDasharray="5 8" />
+      <circle cx="110" cy="128" r="84" fill="none" stroke="#2E426B" strokeWidth="1.5" strokeDasharray="5 8" />
       {/* the rider */}
       <circle cx="110" cy="118" r="13" fill="#FFFFFF" />
-      <path d="M84 172c4-24 13-33 26-33s22 9 26 33z" fill="#276EF1" />
+      <path d="M84 172c4-24 13-33 26-33s22 9 26 33z" fill="#2563EB" />
       <rect x="130" y="140" width="9" height="15" rx="2.5" fill="#FFFFFF" transform="rotate(18 134 147)" />
       <ellipse cx="140" cy="146" rx="14" ry="9" fill="#8FB0FF" opacity=".18" />
       {/* the worries */}
       <g style={{ animation: "worryFloat 2.6s ease-in-out infinite alternate" }}>
         <rect x="28" y="64" width="44" height="30" rx="10" fill="#FFFFFF" />
-        <circle cx="50" cy="79" r="8.5" fill="none" stroke="#111" strokeWidth="2" />
-        <path d="M50 74v5l3.5 2.5" stroke="#111" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <circle cx="50" cy="79" r="8.5" fill="none" stroke="#0D1827" strokeWidth="2" />
+        <path d="M50 74v5l3.5 2.5" stroke="#0D1827" strokeWidth="2" fill="none" strokeLinecap="round" />
       </g>
       <g style={{ animation: "worryFloat 2.6s .5s ease-in-out infinite alternate" }}>
         <rect x="140" y="52" width="40" height="30" rx="10" fill="#FFFFFF" />
-        <text x="160" y="74" textAnchor="middle" fontSize="18" fontWeight="800" fill="#276EF1" fontFamily="Helvetica,Arial">?</text>
+        <text x="160" y="74" textAnchor="middle" fontSize="18" fontWeight="800" fill="#2563EB" fontFamily="Helvetica,Arial">?</text>
       </g>
       <g style={{ animation: "worryFloat 2.6s 1s ease-in-out infinite alternate" }}>
         <rect x="148" y="104" width="52" height="30" rx="10" fill="#FFFFFF" />
-        <path d="M158 122v-5.5a3 3 0 013-3h10l4 5h4a2.5 2.5 0 012.5 2.5v1z" fill="#111" />
-        <circle cx="163" cy="123" r="2.4" fill="#111" />
-        <circle cx="177" cy="123" r="2.4" fill="#111" />
+        <path d="M158 122v-5.5a3 3 0 013-3h10l4 5h4a2.5 2.5 0 012.5 2.5v1z" fill="#0D1827" />
+        <circle cx="163" cy="123" r="2.4" fill="#0D1827" />
+        <circle cx="177" cy="123" r="2.4" fill="#0D1827" />
         <path d="M186 108l8 8m0-8l-8 8" stroke="#E5484D" strokeWidth="2.4" strokeLinecap="round" />
       </g>
       <text x="110" y="222" textAnchor="middle" fontSize="10.5" fontWeight="700" letterSpacing="1.2" fill="#8f8f8f" fontFamily="Helvetica,Arial">

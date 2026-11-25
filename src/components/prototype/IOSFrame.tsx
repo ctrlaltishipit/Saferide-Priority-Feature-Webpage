@@ -51,13 +51,13 @@ export function IOSDevice({ children }: { children: ReactNode }) {
         fontFamily: '-apple-system, system-ui, sans-serif',
       }}
     >
-      <div className="absolute left-1/2 top-[11px] z-50 h-[37px] w-[126px] -translate-x-1/2 rounded-3xl bg-black" />
+      <div className="absolute left-1/2 top-[11px] z-50 h-[37px] w-[126px] -translate-x-1/2 rounded-3xl bg-[#000]" />
       <div className="absolute inset-x-0 top-0 z-10">
         <StatusBar />
       </div>
       <div className="flex h-full flex-col">{children}</div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[60] flex h-[34px] items-end justify-center pb-2">
-        <div className="h-[5px] w-[139px] rounded-full bg-black/25" />
+        <div className="h-[5px] w-[139px] rounded-full bg-[#000]/25" />
       </div>
     </div>
   );

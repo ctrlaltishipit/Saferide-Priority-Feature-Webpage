@@ -19,14 +19,14 @@ export default function CaseMap() {
           {/* the route behind the stops */}
           <svg className="absolute inset-x-8 top-[46px] hidden h-[3px] w-[calc(100%-64px)] sm:block" preserveAspectRatio="none" viewBox="0 0 100 3" aria-hidden="true">
             <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#E2E2E2" strokeWidth="3" />
-            <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#276EF1" strokeWidth="3" strokeDasharray="2.2 2.8" style={{ animation: "dashflow 1.6s linear infinite" }} />
+            <line x1="0" y1="1.5" x2="100" y2="1.5" stroke="#2563EB" strokeWidth="3" strokeDasharray="2.2 2.8" style={{ animation: "dashflow 1.6s linear infinite" }} />
           </svg>
           <Carousel minWidth={132} ariaLabel="The eight chapters" className="car-sm relative">
             {CHAPTERS.filter((c) => c.status === "live").map((c) => (
               <a
                 key={c.id}
                 href={`#${c.id}`}
-                className="glow group flex h-full flex-col items-center rounded-2xl border border-line bg-white px-3 pb-4 pt-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_34px_rgba(39,110,241,.14)]"
+                className="glow group flex h-full flex-col items-center rounded-2xl border border-line bg-white px-3 pb-4 pt-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_34px_rgba(37,99,235,.14)]"
               >
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-line bg-white text-ink transition-all duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white [&_svg]:h-[19px] [&_svg]:w-[19px]">
                   {CHAPTER_ICONS[c.id]}

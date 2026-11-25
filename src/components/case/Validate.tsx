@@ -77,7 +77,7 @@ export function ResearchPlan() {
         {RESEARCH_PLAN.map((r, i) => {
           const obs = i === RESEARCH_PLAN.length - 1;
           return (
-            <GlowCard key={r.who} className={`flex h-full flex-col rounded-2xl border p-5 ${obs ? "border-brand bg-[rgba(39,110,241,.05)]" : "border-line bg-white"}`}>
+            <GlowCard key={r.who} className={`flex h-full flex-col rounded-2xl border p-5 ${obs ? "border-brand bg-[rgba(37,99,235,.05)]" : "border-line bg-white"}`}>
               <div className="text-[clamp(28px,3vw,36px)] font-extrabold tracking-[-1.5px]">{r.count}</div>
               <div className="mt-1 text-[14.5px] font-extrabold leading-[1.3] tracking-[-0.2px]">{r.who}</div>
               <p className="m-0 mt-2 text-[12.5px] leading-[1.55] text-ink-soft">{r.why}</p>

@@ -14,7 +14,7 @@ const CALLOUT_B = [
 ];
 const CALLOUT_C = [
   { t: "Shared with Ananya & Meera", fg: "#0E8345", bg: "#EAF6EF", border: "#BFE6CE" },
-  { t: "Check-in arms 5 min after drop", fg: "#175BDC", bg: "#EFF4FE", border: "#C7D9FB" },
+  { t: "Check-in arms 5 min after drop", fg: "#1E6091", bg: "#EFF4FE", border: "#C7D9FB" },
   { t: "Tracking link expires in 30:00", fg: "#7A4E00", bg: "#FFF1D6", border: "#F0DCC8" },
 ];
 
@@ -27,13 +27,13 @@ function NightCity() {
     >
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#060D1F" />
-          <stop offset=".55" stopColor="#0E2250" />
-          <stop offset="1" stopColor="#1B3D8F" />
+          <stop offset="0" stopColor="#0D1827" />
+          <stop offset=".55" stopColor="#1D2A44" />
+          <stop offset="1" stopColor="#1E6091" />
         </linearGradient>
         <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#101826" />
-          <stop offset="1" stopColor="#070B12" />
+          <stop offset="0" stopColor="#1D2A44" />
+          <stop offset="1" stopColor="#0D1827" />
         </linearGradient>
         <radialGradient id="moong" cx=".5" cy=".5" r=".5">
           <stop offset="0" stopColor="#FFF7DE" stopOpacity=".9" />
@@ -54,11 +54,11 @@ function NightCity() {
       <circle cx="330" cy="46" r="1.5" fill="#fff" opacity=".5" style={{ animation: "blink 4.6s .3s ease infinite" }} />
       <circle cx="395" cy="90" r="2" fill="#fff" opacity=".45" style={{ animation: "blink 3.6s 1.6s ease infinite" }} />
       {/* skyline */}
-      <rect x="24" y="150" width="70" height="180" fill="#122A63" />
-      <rect x="110" y="110" width="86" height="220" fill="#173377" />
-      <rect x="212" y="160" width="64" height="170" fill="#122A63" />
-      <rect x="292" y="96" width="96" height="234" fill="#173377" />
-      <rect x="404" y="150" width="120" height="180" fill="#12285C" />
+      <rect x="24" y="150" width="70" height="180" fill="#1E6091" fillOpacity=".32" />
+      <rect x="110" y="110" width="86" height="220" fill="#1E6091" fillOpacity=".55" />
+      <rect x="212" y="160" width="64" height="170" fill="#1E6091" fillOpacity=".32" />
+      <rect x="292" y="96" width="96" height="234" fill="#1E6091" fillOpacity=".55" />
+      <rect x="404" y="150" width="120" height="180" fill="#1E6091" fillOpacity=".32" />
       <g fill="#F6BC2F">
         <rect x="122" y="128" width="10" height="8" /><rect x="142" y="128" width="10" height="8" />
         <rect x="162" y="150" width="10" height="8" /><rect x="122" y="172" width="10" height="8" />
@@ -76,43 +76,43 @@ function NightCity() {
       </g>
       {/* metro anchor */}
       <g>
-        <rect x="424" y="252" width="112" height="78" rx="6" fill="#1E44A0" />
-        <rect x="424" y="252" width="112" height="18" rx="6" fill="#276EF1" />
-        <rect x="438" y="282" width="18" height="48" fill="#0E2250" />
-        <rect x="504" y="282" width="18" height="48" fill="#0E2250" />
+        <rect x="424" y="252" width="112" height="78" rx="6" fill="#1E6091" />
+        <rect x="424" y="252" width="112" height="18" rx="6" fill="#2563EB" />
+        <rect x="438" y="282" width="18" height="48" fill="#1D2A44" />
+        <rect x="504" y="282" width="18" height="48" fill="#1D2A44" />
         <rect x="460" y="286" width="40" height="44" rx="4" fill="#F6BC2F" opacity=".9" />
         <text x="480" y="266" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily="Helvetica,Arial">METRO</text>
       </g>
       {/* road */}
       <rect x="0" y="330" width="560" height="140" fill="url(#rd)" />
-      <rect x="0" y="330" width="560" height="6" fill="#223055" />
+      <rect x="0" y="330" width="560" height="6" fill="#1E6091" fillOpacity=".45" />
       <path d="M20 398 H560" stroke="#F6F6F6" strokeWidth="4" strokeDasharray="26 22" opacity=".8" style={{ animation: "routedash 1.2s linear infinite" }} />
-      <path d="M240 372 C320 372 380 348 452 336" fill="none" stroke="#276EF1" strokeWidth="4" strokeLinecap="round" strokeDasharray="10 9" style={{ animation: "routedash 1.4s linear infinite" }} />
+      <path d="M240 372 C320 372 380 348 452 336" fill="none" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" strokeDasharray="10 9" style={{ animation: "routedash 1.4s linear infinite" }} />
       <path d="M480 316 c-9 0 -15 6.5 -15 14.5 c0 10 15 21.5 15 21.5 s15 -11.5 15 -21.5 c0 -8 -6 -14.5 -15 -14.5z" fill="#06C167" />
       <circle cx="480" cy="331" r="5.4" fill="#053B22" />
       {/* car */}
       <g style={{ animation: "floaty 5.5s ease-in-out infinite" }}>
-        <ellipse cx="165" cy="404" rx="88" ry="10" fill="#276EF1" opacity=".28" />
+        <ellipse cx="165" cy="404" rx="88" ry="10" fill="#2563EB" opacity=".28" />
         <polygon points="240,370 382,354 382,392 240,392" fill="url(#beam)" style={{ animation: "headl 2.6s ease-in-out infinite" }} />
         <rect x="141" y="322" width="48" height="17" rx="6" fill="#FFFFFF" />
-        <text x="165" y="334.5" textAnchor="middle" fontSize="11" fontWeight="700" fill="#000" fontFamily="Helvetica,Arial" letterSpacing="0.2">Uber</text>
+        <text x="165" y="334.5" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0D1827" fontFamily="Helvetica,Arial" letterSpacing="0.2">Uber</text>
         <rect x="162" y="339" width="6" height="6" fill="#FFFFFF" />
-        <path d="M86 392 v-17 c0-8 6-14 14-14 h14 l15-19 c3.5-4 8.5-6.5 13.5-6.5 h50 c5 0 10 2.5 13.5 6.5 l15 19 h9 c8 0 14 6 14 14 v17 z" fill="#0A0D13" />
-        <path d="M86 377 h158" stroke="#1B2330" strokeWidth="1.5" />
+        <path d="M86 392 v-17 c0-8 6-14 14-14 h14 l15-19 c3.5-4 8.5-6.5 13.5-6.5 h50 c5 0 10 2.5 13.5 6.5 l15 19 h9 c8 0 14 6 14 14 v17 z" fill="#0D1827" />
+        <path d="M86 377 h158" stroke="#1D2A44" strokeWidth="1.5" />
         <path d="M134 360 l11.5-14.5 c2-2.5 5-4 8.5-4 h11 v18.5 z" fill="#8FB4F2" opacity=".95" />
         <path d="M170 341.5 h11 c3.5 0 6.5 1.5 8.5 4 l11.5 14.5 h-31 z" fill="#7FA3E8" opacity=".95" />
-        <rect x="167.5" y="341.5" width="4" height="18.5" fill="#0A0D13" />
-        <rect x="150" y="366" width="12" height="3.5" rx="1.75" fill="#2B3648" />
-        <rect x="182" y="366" width="12" height="3.5" rx="1.75" fill="#2B3648" />
+        <rect x="167.5" y="341.5" width="4" height="18.5" fill="#0D1827" />
+        <rect x="150" y="366" width="12" height="3.5" rx="1.75" fill="#2E426B" />
+        <rect x="182" y="366" width="12" height="3.5" rx="1.75" fill="#2E426B" />
         <rect x="236" y="366" width="9" height="7" rx="2.5" fill="#FFF7DE" />
         <rect x="86" y="366" width="7" height="7" rx="2.5" fill="#DE1135" />
-        <circle cx="122" cy="392" r="14" fill="#05070B" /><circle cx="122" cy="392" r="6.5" fill="#8A96A6" /><circle cx="122" cy="392" r="2" fill="#05070B" />
-        <circle cx="208" cy="392" r="14" fill="#05070B" /><circle cx="208" cy="392" r="6.5" fill="#8A96A6" /><circle cx="208" cy="392" r="2" fill="#05070B" />
+        <circle cx="122" cy="392" r="14" fill="#0D1827" /><circle cx="122" cy="392" r="6.5" fill="#8A96A6" /><circle cx="122" cy="392" r="2" fill="#0D1827" />
+        <circle cx="208" cy="392" r="14" fill="#0D1827" /><circle cx="208" cy="392" r="6.5" fill="#8A96A6" /><circle cx="208" cy="392" r="2" fill="#0D1827" />
       </g>
       {/* shield */}
       <g style={{ animation: "floaty 6s ease-in-out infinite" }}>
-        <circle cx="120" cy="128" r="44" fill="#276EF1" opacity=".16" />
-        <path d="M120 92 l30 12 v22 c0 18 -12.5 33 -30 39 c-17.5 -6 -30 -21 -30 -39 v-22 z" fill="#276EF1" />
+        <circle cx="120" cy="128" r="44" fill="#2563EB" opacity=".16" />
+        <path d="M120 92 l30 12 v22 c0 18 -12.5 33 -30 39 c-17.5 -6 -30 -21 -30 -39 v-22 z" fill="#2563EB" />
         <path d="M106 126 l10 10 l19 -21" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
@@ -139,7 +139,7 @@ export default function Hero() {
       <div className="hero-copy min-w-0" style={{ animation: "riseL .9s ease both" }}>
         <div className="mb-2 inline-flex items-center gap-2 text-[12px] font-semibold">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0112 4.5a6.5 6.5 0 016.5 6.3C18.5 15.6 12 21 12 21z" fill="#000" />
+            <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0112 4.5a6.5 6.5 0 016.5 6.3C18.5 15.6 12 21 12 21z" fill="#0D1827" />
             <circle cx="12" cy="10.8" r="2.2" fill="#fff" />
           </svg>
           Hyderabad, IN{" "}
@@ -180,7 +180,7 @@ export default function Hero() {
         <div className="mt-2.5 flex flex-wrap items-center gap-3 sm:mt-3 sm:gap-3.5">
           <a
             href="#prototype"
-            className="inline-flex items-center gap-[9px] rounded-xl bg-black px-4 py-2.5 text-[13.5px] font-bold sm:px-5 sm:py-2.5 sm:text-[14px] text-white transition-all duration-200 hover:bg-brand hover:shadow-[0_10px_30px_rgba(39,110,241,.4)]"
+            className="inline-flex items-center gap-[9px] rounded-xl bg-black px-4 py-2.5 text-[13.5px] font-bold sm:px-5 sm:py-2.5 sm:text-[14px] text-white transition-all duration-200 hover:bg-brand hover:shadow-[0_10px_30px_rgba(37,99,235,.4)]"
           >
             Review my ride plan
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">

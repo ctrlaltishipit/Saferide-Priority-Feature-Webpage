@@ -2,15 +2,18 @@
 
 /* ───────────────────────── SafeRide design tokens ───────────────────────── */
 @theme {
-  --color-brand: #276ef1;
-  --color-brand-dark: #175bdc;
+  --color-brand: #2563eb;
+  --color-brand-dark: #1e6091;
   --color-safe: #06c167;
   --color-safe-dark: #0e8345;
   --color-caution: #f6bc2f;
   --color-caution-dark: #7a4e00;
   --color-danger: #de1135;
   --color-danger-dark: #a50d28;
-  --color-ink: #000000;
+  --color-ink: #0d1827;
+  /* Midnight Navy stands in for black everywhere (bg-black, text-black, border-black) */
+  --color-black: #0d1827;
+  --color-deep: #1d2a44;
   --color-ink-soft: #545454;
   --color-ink-faint: #6b6b6b;
   --color-mist: #f6f6f6;
@@ -26,7 +29,7 @@
   body {
     margin: 0;
     background: #ffffff;
-    color: #000000;
+    color: #0d1827;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     /* clip, not hidden: hidden silently kills position sticky for the
@@ -35,7 +38,7 @@
   }
 
   ::selection {
-    background: #276ef1;
+    background: #2563eb;
     color: #ffffff;
   }
 
@@ -59,7 +62,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid #276ef1;
+    outline: 2.5px solid #2563eb;
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -90,8 +93,8 @@
   z-index: -1;
   background: conic-gradient(
     transparent 0deg 290deg,
-    rgba(39, 110, 241, 0.55) 320deg,
-    #276ef1 342deg,
+    rgba(37, 99, 235, 0.55) 320deg,
+    #2563eb 342deg,
     #8fb0ff 352deg,
     transparent 360deg
   );
@@ -187,7 +190,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1.5px;
-  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(39,110,241,.95), rgba(6,193,103,.55) 45%, transparent 72%);
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(37,99,235,.95), rgba(6,193,103,.55) 45%, transparent 72%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;

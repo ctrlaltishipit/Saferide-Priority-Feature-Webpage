@@ -41,7 +41,7 @@ export function SourceSnippet({
       <span className="block p-2.5">
         <span className={`flex items-center gap-2 text-[10.5px] font-bold tracking-[0.6px] ${dark ? "text-[#A6A6A6]" : "text-ink-faint"}`}>
           {s.name}
-          <span className="ml-auto text-brand transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          <span className={`ml-auto transition-transform duration-200 group-hover:translate-x-0.5 ${dark ? "text-[#8FB0FF]" : "text-brand"}`} aria-hidden="true">→</span>
         </span>
         {!compact && <span className={`mt-1 block text-[12px] font-semibold leading-[1.4] ${dark ? "text-white" : "text-ink"}`}>{s.headline}</span>}
       </span>
@@ -237,7 +237,7 @@ export function SectionHeader({
 /* The three kinds of number on this site, always labelled. */
 export type TagKind = "sourced" | "assumption" | "hypothesis";
 const TAG: Record<TagKind, { label: string; cls: string }> = {
-  sourced: { label: "SOURCED", cls: "bg-[#E8F0FE] text-[#1D4FB8]" },
+  sourced: { label: "SOURCED", cls: "bg-[#E8F0FE] text-[#1E6091]" },
   assumption: { label: "ASSUMPTION", cls: "bg-[#FFF3D6] text-[#7A4E00]" },
   hypothesis: { label: "PILOT HYPOTHESIS", cls: "bg-black text-white" },
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { JUMP_EVENT } from "../ui";
+import { JUMP_EVENT, Logo } from "../ui";
 import {
   DRIVERS,
   FEMALE_RIDER_DRIVER_ALERT,
@@ -218,12 +218,8 @@ function SheetButton({
   );
 }
 
-const shieldSvg = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#276EF1" />
-    <path d="M8.7 12l2.3 2.3 4.3-4.6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+/* the product mark, on the white sheet header */
+const shieldSvg = <Logo size={16} tone="light" />;
 
 /* ─────────────────────────────── app ─────────────────────────────── */
 
@@ -377,7 +373,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
   const sms = buildCircleSms({ riderName, dropShort, driver: drv, etaLabel, anchor: s.anchor });
 
   const primaryBtn =
-    "block w-full rounded-[10px] bg-[#111111] p-3.5 text-center text-[14.5px] font-bold text-white transition-colors";
+    "block w-full rounded-[10px] bg-[#0D1827] p-3.5 text-center text-[14.5px] font-bold text-white transition-colors";
   const ghostBtn =
     "block w-full rounded-[10px] border-[1.5px] border-[#D8DCE0] p-3.5 text-center text-[14.5px] font-bold";
 
@@ -402,12 +398,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
           className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] font-bold tracking-[0.2px] text-white"
           style={{ animation: "slideup 1s .35s ease both" }}
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand" aria-hidden="true">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="#fff" />
-              <path d="M9 12l2 2 4-4.5" stroke="#276EF1" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
+          <Logo size={20} />
           Uber × SafeRide Priority
           <span className="rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-extrabold tracking-[1px]">FEATURE</span>
         </span>
@@ -453,7 +444,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
 
   return (
     <div
-      className="relative flex h-full flex-col bg-white text-[#111111]"
+      className="relative flex h-full flex-col bg-white text-[#0D1827]"
       style={{ fontFamily: "-apple-system,'Helvetica Neue',system-ui,sans-serif" }}
     >
       {/* ───────────── map header ───────────── */}
@@ -463,7 +454,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
           <path
             d={MAP_ROUTE_PATH}
             fill="none"
-            stroke="#111111"
+            stroke="#0D1827"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeDasharray="9 7"
@@ -511,10 +502,10 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
         {s.step === 7 && (
           <div className="absolute left-[182px] top-[176px]" aria-hidden="true">
             <div
-              className="absolute -inset-[7px] rounded-full bg-[rgba(17,17,17,.22)]"
+              className="absolute -inset-[7px] rounded-full bg-[rgba(13,24,39,.22)]"
               style={{ animation: "ringpulse 1.8s ease-out infinite" }}
             />
-            <div className="relative flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#111111]">
+            <div className="relative flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#0D1827]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                 <path d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13v5h-2.2v-1.6H7.2V18H5v-5z" fill="#fff" />
               </svg>
@@ -529,7 +520,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,.18)]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M15 5l-7 7 7 7" stroke="#111" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M15 5l-7 7 7 7" stroke="#0D1827" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </SheetButton>
           ) : (
@@ -569,7 +560,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
             <div
               key={i}
               className="h-[3px] flex-1 rounded-full transition-colors duration-300"
-              style={{ background: i < s.step - 1 ? "#111111" : "#E2E2E2" }}
+              style={{ background: i < s.step - 1 ? "#0D1827" : "#E2E2E2" }}
             />
           ))}
         </div>
@@ -596,7 +587,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     className="rounded-full px-3.5 py-2 text-xs font-bold transition-colors"
                     style={
                       s.tripType === tt
-                        ? { background: "#111111", color: "#FFFFFF" }
+                        ? { background: "#0D1827", color: "#FFFFFF" }
                         : { background: "#F3F3F3", color: "#545454" }
                     }
                   >
@@ -612,14 +603,14 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               <div className="relative rounded-xl bg-[#F3F3F3] px-3.5 py-1">
                 <div className="absolute bottom-[38px] left-[21px] top-[38px] w-0.5 bg-[#D8DCE0]" />
                 <div className="flex items-center gap-3 py-2.5">
-                  <span className="h-2 w-2 flex-none rounded-full bg-[#111]" />
+                  <span className="h-2 w-2 flex-none rounded-full bg-[#0D1827]" />
                   <div className="flex-1">
                     <div className="text-[10.5px] font-semibold tracking-[.4px] text-ink-faint">PICKUP</div>
                     <select
                       value={s.pickup}
                       onChange={(e) => set({ pickup: e.target.value })}
                       aria-label="Pickup location"
-                      className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#111] outline-none"
+                      className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#0D1827] outline-none"
                     >
                       <option>Cyber Towers, HITEC City</option>
                       <option>DLF Cyber City Gate 2, Gachibowli</option>
@@ -629,14 +620,14 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 </div>
                 <div className="ml-5 h-px bg-[#E2E4E8]" />
                 <div className="flex items-center gap-3 py-2.5">
-                  <span className="h-2 w-2 flex-none bg-[#111]" />
+                  <span className="h-2 w-2 flex-none bg-[#0D1827]" />
                   <div className="flex-1">
                     <div className="text-[10.5px] font-semibold tracking-[.4px] text-ink-faint">DROP</div>
                     <select
                       value={s.drop}
                       onChange={(e) => set({ drop: e.target.value })}
                       aria-label="Drop location"
-                      className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#111] outline-none"
+                      className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#0D1827] outline-none"
                     >
                       {(s.tripType === "city"
                         ? ["Kondapur, Residential Lane 4", "Miyapur Crossroads", "Banjara Hills Road No. 12"]
@@ -655,8 +646,8 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               </div>
               <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-[#F3F3F3] px-3.5 py-3">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5" stroke="#111" strokeWidth="1.8" />
-                  <path d="M12 7.5V12l3 2" stroke="#111" strokeWidth="1.8" strokeLinecap="round" />
+                  <circle cx="12" cy="12" r="8.5" stroke="#0D1827" strokeWidth="1.8" />
+                  <path d="M12 7.5V12l3 2" stroke="#0D1827" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
                 <div className="flex-1">
                   <div className="text-[10.5px] font-semibold tracking-[.4px] text-ink-faint">PICKUP TIME</div>
@@ -664,7 +655,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     value={s.time}
                     onChange={(e) => set({ time: e.target.value })}
                     aria-label="Pickup time"
-                    className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#111] outline-none"
+                    className="w-full appearance-none border-none bg-transparent px-0 py-0.5 text-[14.5px] font-semibold text-[#0D1827] outline-none"
                   >
                     {pickupSlots().map((t) => (
                       <option key={t} value={t}>
@@ -679,11 +670,11 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               </div>
               <div
                 className="mt-3.5 flex items-start gap-3 rounded-[14px] p-3.5 transition-colors"
-                style={{ border: `1.5px solid ${safeOn ? "#276EF1" : "#E2E2E2"}`, opacity: inWindow || tripReason(s.reason).anyHour ? 1 : 0.85 }}
+                style={{ border: `1.5px solid ${safeOn ? "#2563EB" : "#E2E2E2"}`, opacity: inWindow || tripReason(s.reason).anyHour ? 1 : 0.85 }}
               >
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" className="mt-px flex-none" aria-hidden="true">
-                  <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#EFF4FE" stroke="#276EF1" strokeWidth="1.6" strokeLinejoin="round" />
-                  <path d="M8.7 12l2.3 2.3 4.3-4.6" stroke="#175BDC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#EFF4FE" stroke="#2563EB" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path d="M8.7 12l2.3 2.3 4.3-4.6" stroke="#1E6091" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div className="flex-1">
                   <div className="text-[15px] font-bold">Plan a safer late-night ride</div>
@@ -699,7 +690,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   aria-disabled={!inWindow && !tripReason(s.reason).anyHour}
                   aria-label="Use SafeRide Priority"
                   className="relative h-7 w-[46px] flex-none rounded-full transition-colors duration-200"
-                  style={{ background: safeOn ? "#111111" : "#D8DCE0", cursor: inWindow || tripReason(s.reason).anyHour ? "pointer" : "not-allowed" }}
+                  style={{ background: safeOn ? "#0D1827" : "#D8DCE0", cursor: inWindow || tripReason(s.reason).anyHour ? "pointer" : "not-allowed" }}
                 >
                   <span
                     className="absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.3)] transition-[left] duration-200"
@@ -734,7 +725,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                           className="rounded-full px-3 py-[7px] text-[11.5px] font-bold transition-colors"
                           style={
                             on
-                              ? { background: "#111111", color: "#FFFFFF" }
+                              ? { background: "#0D1827", color: "#FFFFFF" }
                               : { background: "#F3F3F3", color: "#545454" }
                           }
                         >
@@ -820,7 +811,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     ? set({ step: 3 })
                     : set({ step: 7, match: "standard", trip: 0, consent: false })
                 }
-                className="mt-4 block w-full rounded-[10px] bg-[#111111] p-4 text-center text-[15.5px] font-bold text-white"
+                className="mt-4 block w-full rounded-[10px] bg-[#0D1827] p-4 text-center text-[15.5px] font-bold text-white"
               >
                 {safeOn ? "Review My Ride Plan" : "Book standard ride"}
               </button>
@@ -868,7 +859,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               <div className="flex flex-col gap-2">
                 {sc.recs.map((rec) => (
                   <div key={rec.n} className="flex items-center gap-[11px] rounded-xl border border-line px-[13px] py-3">
-                    <span className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-lg bg-[#F3F3F3] text-[13px] font-extrabold text-[#111]">
+                    <span className="flex h-[30px] w-[30px] flex-none items-center justify-center rounded-lg bg-[#F3F3F3] text-[13px] font-extrabold text-[#0D1827]">
                       {rec.n}
                     </span>
                     <div className="flex-1">
@@ -897,7 +888,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   style={{ transform: s.whyOpen ? "rotate(180deg)" : "none" }}
                   aria-hidden="true"
                 >
-                  <path d="M6 9l6 6 6-6" stroke="#111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M6 9l6 6 6-6" stroke="#0D1827" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
               {s.whyOpen && (
@@ -964,7 +955,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                         </div>
                         <span
                           className="whitespace-nowrap text-[11.5px] font-bold"
-                          style={{ color: rank ? "#0E8345" : "#111111" }}
+                          style={{ color: rank ? "#0E8345" : "#0D1827" }}
                         >
                           {rank === 1 ? "1st choice ✓" : rank === 2 ? "2nd choice ✓" : "Select"}
                         </span>
@@ -990,7 +981,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 <button
                   type="button"
                   onClick={() => set({ step: 5 })}
-                  className="flex-1 rounded-[10px] bg-[#111] p-3.5 text-center text-[13.5px] font-bold text-white"
+                  className="flex-1 rounded-[10px] bg-[#0D1827] p-3.5 text-center text-[13.5px] font-bold text-white"
                 >
                   {s.anchor2 ? "Continue with anchors" : s.anchor ? "Continue with anchor" : "Continue"}
                 </button>
@@ -1018,10 +1009,10 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 type="button"
                 onClick={() => set({ match: "standard" })}
                 className="mb-[9px] flex w-full items-center gap-3 rounded-[13px] p-[13px] text-left"
-                style={{ border: `1.5px solid ${s.match === "standard" ? "#111111" : "#E2E2E2"}` }}
+                style={{ border: `1.5px solid ${s.match === "standard" ? "#0D1827" : "#E2E2E2"}` }}
               >
                 <svg width="44" height="26" viewBox="0 0 44 26" fill="none" className="flex-none" aria-hidden="true">
-                  <path d="M6 17l2.5-7A3 3 0 0111.3 8h13.4a3 3 0 012.8 2l2.5 7v6h-3.6v-2.6H9.6V23H6v-6z" fill="#111" />
+                  <path d="M6 17l2.5-7A3 3 0 0111.3 8h13.4a3 3 0 012.8 2l2.5 7v6h-3.6v-2.6H9.6V23H6v-6z" fill="#0D1827" />
                   <circle cx="12" cy="19.6" r="2" fill="#fff" />
                   <circle cx="26" cy="19.6" r="2" fill="#fff" />
                 </svg>
@@ -1034,26 +1025,26 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     {DRIVERS.standard.name} · {vehicleLine(DRIVERS.standard)}
                   </div>
                   <div className="mt-px text-xs text-ink-faint">
-                    <span className="font-semibold text-[#111]">★ {DRIVERS.standard.rating}</span> · 3 min away
+                    <span className="font-semibold text-[#0D1827]">★ {DRIVERS.standard.rating}</span> · 3 min away
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="text-base font-extrabold">₹249</div>
-                  {s.match === "standard" && <div className="text-[11px] font-bold text-[#111]">Selected ✓</div>}
+                  {s.match === "standard" && <div className="text-[11px] font-bold text-[#0D1827]">Selected ✓</div>}
                 </div>
               </button>
               <button
                 type="button"
                 onClick={() => set({ match: "priority" })}
                 className="block w-full rounded-[13px] p-[13px] text-left"
-                style={{ border: `1.5px solid ${s.match === "priority" ? "#276EF1" : "#E2E2E2"}` }}
+                style={{ border: `1.5px solid ${s.match === "priority" ? "#2563EB" : "#E2E2E2"}` }}
               >
                 <div className="flex items-center gap-3">
                   <svg width="44" height="26" viewBox="0 0 44 26" fill="none" className="flex-none" aria-hidden="true">
-                    <path d="M6 17l2.5-7A3 3 0 0111.3 8h13.4a3 3 0 012.8 2l2.5 7v6h-3.6v-2.6H9.6V23H6v-6z" fill="#111" />
+                    <path d="M6 17l2.5-7A3 3 0 0111.3 8h13.4a3 3 0 012.8 2l2.5 7v6h-3.6v-2.6H9.6V23H6v-6z" fill="#0D1827" />
                     <circle cx="12" cy="19.6" r="2" fill="#fff" />
                     <circle cx="26" cy="19.6" r="2" fill="#fff" />
-                    <path d="M33 4.5l4.5 1.8v3.4c0 2.8-1.9 5.1-4.5 6-2.6-.9-4.5-3.2-4.5-6V6.3L33 4.5z" fill="#276EF1" />
+                    <path d="M33 4.5l4.5 1.8v3.4c0 2.8-1.9 5.1-4.5 6-2.6-.9-4.5-3.2-4.5-6V6.3L33 4.5z" fill="#2563EB" />
                     <path d="M31 9.4l1.4 1.4 2.4-2.6" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <div className="flex-1">
@@ -1067,14 +1058,14 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                       {DRIVERS.priority.name} · {vehicleLine(DRIVERS.priority)}
                     </div>
                     <div className="mt-px text-xs text-ink-faint">
-                      <span className="font-semibold text-[#111]">★ {DRIVERS.priority.rating}</span> · 7 min away{" "}
+                      <span className="font-semibold text-[#0D1827]">★ {DRIVERS.priority.rating}</span> · 7 min away{" "}
                       <span className="font-bold text-brand-dark">(+4 min)</span>
                     </div>
                   </div>
                   <div className="text-right">
                     <div className="text-base font-extrabold">₹269</div>
                     <div className="text-[11px] font-bold text-brand-dark">+₹20</div>
-                    {s.match === "priority" && <div className="text-[11px] font-bold text-[#111]">Selected ✓</div>}
+                    {s.match === "priority" && <div className="text-[11px] font-bold text-[#0D1827]">Selected ✓</div>}
                   </div>
                 </div>
               </button>
@@ -1120,7 +1111,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   disabled={!s.match}
                   className="flex-[2] rounded-[10px] p-3.5 text-center text-[14.5px] font-bold transition-colors duration-200"
                   style={{
-                    background: s.match ? "#111111" : "#E2E2E2",
+                    background: s.match ? "#0D1827" : "#E2E2E2",
                     color: s.match ? "#FFFFFF" : "#9AA0A6",
                   }}
                 >
@@ -1146,10 +1137,10 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                       type="button"
                       onClick={() => set({ sel: { ...s.sel, [c.name]: !on } })}
                       className="flex w-full items-center gap-[11px] rounded-xl px-3 py-2.5 text-left"
-                      style={{ border: `1.5px solid ${on ? "#111111" : "#E2E2E2"}` }}
+                      style={{ border: `1.5px solid ${on ? "#0D1827" : "#E2E2E2"}` }}
                       aria-pressed={on}
                     >
-                      <span className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#111] text-[12.5px] font-bold text-white">
+                      <span className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#0D1827] text-[12.5px] font-bold text-white">
                         {c.initials}
                       </span>
                       <div className="flex-1">
@@ -1159,8 +1150,8 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                       <span
                         className="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full"
                         style={{
-                          background: on ? "#111111" : "#FFFFFF",
-                          border: `1.5px solid ${on ? "#111111" : "#C9CED4"}`,
+                          background: on ? "#0D1827" : "#FFFFFF",
+                          border: `1.5px solid ${on ? "#0D1827" : "#C9CED4"}`,
                         }}
                       >
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" style={{ opacity: on ? 1 : 0 }}>
@@ -1185,7 +1176,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   </button>
                 )}
                 {s.addOpen && (
-                  <div className="rounded-xl border-[1.5px] border-[#111] p-3" style={{ animation: "slideup .25s ease" }}>
+                  <div className="rounded-xl border-[1.5px] border-[#0D1827] p-3" style={{ animation: "slideup .25s ease" }}>
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-[12.5px] font-extrabold">New contact</span>
                       {canPickContacts && (
@@ -1204,7 +1195,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                         onChange={(e) => set({ addName: e.target.value })}
                         placeholder="Name"
                         aria-label="Contact name"
-                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#111]"
+                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#0D1827]"
                       />
                       <input
                         value={s.addPhone}
@@ -1212,14 +1203,14 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                         placeholder="Mobile number (gets the SMS)"
                         inputMode="tel"
                         aria-label="Contact mobile number"
-                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#111]"
+                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#0D1827]"
                       />
                       <input
                         value={s.addRel}
                         onChange={(e) => set({ addRel: e.target.value })}
                         placeholder="Relationship (friend, sister…)"
                         aria-label="Relationship"
-                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#111]"
+                        className="rounded-[10px] border border-[#D8DCE0] bg-white px-3 py-2.5 text-[13.5px] font-semibold outline-none focus:border-[#0D1827]"
                       />
                     </div>
                     <div className="mt-2.5 flex gap-2">
@@ -1236,7 +1227,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                         disabled={!s.addName.trim() || !s.addPhone.trim()}
                         className="flex-1 rounded-[9px] p-2.5 text-center text-[12.5px] font-bold transition-colors"
                         style={{
-                          background: s.addName.trim() && s.addPhone.trim() ? "#111111" : "#E2E2E2",
+                          background: s.addName.trim() && s.addPhone.trim() ? "#0D1827" : "#E2E2E2",
                           color: s.addName.trim() && s.addPhone.trim() ? "#FFFFFF" : "#9AA0A6",
                         }}
                       >
@@ -1261,20 +1252,20 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     >
                       <span
                         className="flex h-[19px] w-[19px] flex-none items-center justify-center rounded-full border-2"
-                        style={{ borderColor: on ? "#111111" : "#C9CED4" }}
+                        style={{ borderColor: on ? "#0D1827" : "#C9CED4" }}
                       >
-                        <span className="h-[9px] w-[9px] rounded-full bg-[#111]" style={{ opacity: on ? 1 : 0 }} />
+                        <span className="h-[9px] w-[9px] rounded-full bg-[#0D1827]" style={{ opacity: on ? 1 : 0 }} />
                       </span>
-                      <span className="text-[13.5px] font-semibold text-[#222]">{p}</span>
+                      <span className="text-[13.5px] font-semibold text-[#0D1827]">{p}</span>
                     </button>
                   );
                 })}
               </div>
               <div className="mb-2 mt-3.5 text-xs font-bold">Message preview (simulated)</div>
-              <div className="rounded-[13px] bg-[#111] px-3.5 py-[13px] text-xs leading-[1.65] text-[#EDEFF2]">
+              <div className="rounded-[13px] bg-[#0D1827] px-3.5 py-[13px] text-xs leading-[1.65] text-[#EDEFF2]">
                 <div className="flex items-center gap-1.5 font-extrabold text-white">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#276EF1" />
+                    <path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6l7.5-3z" fill="#2563EB" />
                   </svg>
                   SafeRide Priority Alert
                 </div>
@@ -1295,8 +1286,8 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 <span
                   className="mt-px flex h-[21px] w-[21px] flex-none items-center justify-center rounded-md"
                   style={{
-                    background: s.consent ? "#111111" : "#FFFFFF",
-                    border: `1.5px solid ${s.consent ? "#111111" : "#C9CED4"}`,
+                    background: s.consent ? "#0D1827" : "#FFFFFF",
+                    border: `1.5px solid ${s.consent ? "#0D1827" : "#C9CED4"}`,
                   }}
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ opacity: s.consent ? 1 : 0 }}>
@@ -1323,7 +1314,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   onClick={() => s.consent && selNames.length > 0 && set({ step: 7, trip: 0 })}
                   className="flex-[2] rounded-[10px] p-3.5 text-center text-[14.5px] font-bold transition-colors duration-200"
                   style={{
-                    background: s.consent && selNames.length > 0 ? "#111111" : "#E2E2E2",
+                    background: s.consent && selNames.length > 0 ? "#0D1827" : "#E2E2E2",
                     color: s.consent && selNames.length > 0 ? "#FFFFFF" : "#9AA0A6",
                   }}
                 >
@@ -1338,14 +1329,14 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
             <div style={{ animation: "slideup .3s ease" }}>
               <div className="mb-3 mt-1 flex items-center justify-between">
                 <h2 className="m-0 text-xl font-extrabold tracking-[-.3px]">{TRIP_LABELS[s.trip]}</h2>
-                <span className="rounded-lg bg-[#111] px-2.5 py-1.5 text-center text-xs font-extrabold leading-[1.1] text-white">
+                <span className="rounded-lg bg-[#0D1827] px-2.5 py-1.5 text-center text-xs font-extrabold leading-[1.1] text-white">
                   {["7", "0", "18"][s.trip]}
                   <br />
                   <span className="text-[10px] font-semibold">min</span>
                 </span>
               </div>
               <div className="flex items-center gap-3 rounded-[13px] border border-line p-[13px]">
-                <span className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full bg-[#111] text-sm font-bold text-white">
+                <span className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full bg-[#0D1827] text-sm font-bold text-white">
                   {drv.initials}
                 </span>
                 <div className="flex-1">
@@ -1358,7 +1349,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     )}
                   </div>
                   <div className="mt-px text-xs text-ink-faint">{drvVeh}</div>
-                  <div className="mt-px text-xs font-semibold text-[#111]">
+                  <div className="mt-px text-xs font-semibold text-[#0D1827]">
                     ★ {drv.rating} · PIN <span className="font-extrabold tracking-[2px]">{TRIP_PIN}</span>
                   </div>
                 </div>
@@ -1369,8 +1360,8 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     key={l}
                     className="flex-1 rounded-[10px] px-1.5 py-2 text-center transition-colors duration-300"
                     style={{
-                      background: i === s.trip ? "#111111" : i < s.trip ? "#E2E2E2" : "#F3F3F3",
-                      color: i === s.trip ? "#FFFFFF" : i < s.trip ? "#111111" : "#9AA0A6",
+                      background: i === s.trip ? "#0D1827" : i < s.trip ? "#E2E2E2" : "#F3F3F3",
+                      color: i === s.trip ? "#FFFFFF" : i < s.trip ? "#0D1827" : "#9AA0A6",
                     }}
                   >
                     <div className="text-[11px] font-bold leading-[1.2]">{l}</div>
@@ -1444,7 +1435,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 onClick={() =>
                   s.trip < 2 ? set({ trip: s.trip + 1 }) : set({ step: 8, checkIn: "pending" })
                 }
-                className="mt-[13px] block w-full rounded-[10px] bg-[#111] p-[15px] text-center text-[14.5px] font-bold text-white"
+                className="mt-[13px] block w-full rounded-[10px] bg-[#0D1827] p-[15px] text-center text-[14.5px] font-bold text-white"
               >
                 {s.trip < 2 ? "Advance Demo →" : "Complete Trip →"}
               </button>
@@ -1478,7 +1469,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   <button
                     type="button"
                     onClick={() => set({ checkIn: "safe", noResp: false })}
-                    className="mt-[18px] block w-full rounded-[10px] bg-[#111] p-4 text-center text-[15.5px] font-extrabold text-white"
+                    className="mt-[18px] block w-full rounded-[10px] bg-[#0D1827] p-4 text-center text-[15.5px] font-extrabold text-white"
                   >
                     Yes, I&apos;m Safe
                   </button>
@@ -1522,7 +1513,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     No alerts were sent.
                   </div>
                   <div className="mt-4 rounded-xl bg-[#F3F3F3] p-3 text-left text-xs leading-[1.6] text-[#444]">
-                    <div className="mb-[3px] font-bold text-[#111]">Trip summary (simulated)</div>
+                    <div className="mb-[3px] font-bold text-[#0D1827]">Trip summary (simulated)</div>
                     HITEC City → {dropShort} · 24 min ·{" "}
                     {s.match === "standard" ? "₹249 · Standard" : "₹269 · Safety Priority"}
                     <br />
@@ -1542,7 +1533,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   <button
                     type="button"
                     onClick={() => setS(INITIAL)}
-                    className="mt-2.5 block w-full rounded-[10px] bg-[#111] p-[15px] text-center text-[14.5px] font-bold text-white"
+                    className="mt-2.5 block w-full rounded-[10px] bg-[#0D1827] p-[15px] text-center text-[14.5px] font-bold text-white"
                   >
                     Restart Demo
                   </button>
@@ -1570,7 +1561,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     <strong>This is not an emergency alert.</strong>
                   </div>
                   <div className="mt-2.5 flex gap-2">
-                    <div className="flex-1 rounded-[9px] bg-[#111] p-2.5 text-center text-xs font-bold text-white">
+                    <div className="flex-1 rounded-[9px] bg-[#0D1827] p-2.5 text-center text-xs font-bold text-white">
                       Call {riderName}
                     </div>
                     <div className="flex-1 rounded-[9px] border-[1.5px] border-[#D8DCE0] bg-white p-2.5 text-center text-xs font-bold">
@@ -1591,7 +1582,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
 
       {/* ───────────── SOS sheet ───────────── */}
       {s.sheet && (
-        <div className="absolute inset-0 z-40 flex flex-col justify-end overflow-hidden bg-[rgba(10,14,20,.55)]" style={{ animation: "fadein .2s ease both" }}>
+        <div className="absolute inset-0 z-40 flex flex-col justify-end overflow-hidden bg-[rgba(13,24,39,.55)]" style={{ animation: "fadein .2s ease both" }}>
           <div className="rounded-t-[18px] bg-white px-5 pb-[34px] pt-4" style={{ animation: "sheetup .3s cubic-bezier(.32,.72,.35,1) both" }}>
             <div className="flex justify-center pb-2.5">
               <div className="h-1 w-[38px] rounded-full bg-[#E2E4E8]" />
