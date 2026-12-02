@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="flex items-center gap-[9px]">
             <Logo size={20} />
             <span className="text-sm font-bold">
-              SafeRide <span className="text-brand">Priority</span> · Uber feature concept
+              SafeRide Priority · Uber feature concept
             </span>
           </div>
           {/* the chapter index, so the end of the page can send you back to any part of the case */}

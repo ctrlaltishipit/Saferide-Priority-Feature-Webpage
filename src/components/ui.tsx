@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
-import { MARK_DASHES, MARK_ISLAND, MARK_LEFT, MARK_RATIO, MARK_RIGHT, MARK_TONES, MARK_VIEWBOX } from "./brandMark";
+import { MARK, MARK_BLUE, MARK_VIEWBOX } from "./brandMark";
 
 /* Scroll-reveal wrapper: adds .in when the element enters the viewport. */
 export function Reveal({
@@ -60,21 +60,22 @@ export function Reveal({
 }
 
 /* SafeRide Priority logomark. `size` is the rendered height; `tone` picks
-   the artwork for the ground it sits on ("dark" for dark grounds). */
+   the artwork for the ground it sits on: "dark" for dark grounds (white
+   square, black shield), "light" for light grounds (black square, white
+   shield). */
 export function Logo({ size = 26, tone = "dark", className }: { size?: number; tone?: "dark" | "light"; className?: string }) {
-  const c = MARK_TONES[tone];
+  const m = MARK[tone];
   return (
     <svg
-      width={Math.round(size * MARK_RATIO * 100) / 100}
+      width={size}
       height={size}
       viewBox={MARK_VIEWBOX}
       aria-hidden="true"
       className={className ? `flex-none ${className}` : "flex-none"}
     >
-      <path d={MARK_LEFT} fill={c.left} />
-      <path d={MARK_RIGHT} fill={c.right} />
-      <path d={MARK_ISLAND} fill={c.right} />
-      <path d={MARK_DASHES} fill={c.dash} />
+      <rect {...m.rect} />
+      <path d={m.shield.d} fill="none" stroke={m.shield.stroke} strokeWidth={m.shield.strokeWidth} strokeLinejoin="round" />
+      <circle {...m.dot} fill={MARK_BLUE} />
     </svg>
   );
 }

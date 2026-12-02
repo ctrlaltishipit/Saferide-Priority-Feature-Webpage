@@ -40,7 +40,7 @@ export default function Nav() {
           <Logo size={22} />
           {/* eight icons plus the pill need the width on small phones, and eight names need it on small laptops */}
           <span className="text-[13.5px] font-bold tracking-[-0.3px] md:hidden xl:inline xl:text-lg xl:tracking-[-0.4px]">
-            SafeRide <span className="text-brand">Priority</span>
+            SafeRide Priority
           </span>
         </a>
 
