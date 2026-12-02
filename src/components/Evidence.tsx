@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./ui";
 import { Glyph, Src, StatusTag } from "./case/primitives";
 import { CONCEPT, PILOT_APP_URL } from "@/content/case";
@@ -356,6 +356,38 @@ function AppReviews() {
 
 /* ───────────── The concept on one page: what, how, and the ask ───────────── */
 
+/* The film's hero loop: silent, looping, like a GIF. React does not write the
+   muted attribute into the HTML, so it is set on the element before play, or
+   browsers refuse to start it. With reduced motion it stays on its still. */
+function FilmLoop() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.play().catch(() => {});
+  }, []);
+  return (
+    <figure className="m-0">
+      <div className="overflow-hidden rounded-xl bg-ink shadow-[0_18px_44px_rgba(13,24,39,.18)]">
+        <video
+          ref={ref}
+          src="/film/saferide-hero.mp4"
+          poster="/film/saferide-hero.jpg"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="From the SafeRide Priority film: one switch at booking, why this ride, a staffed and well-lit drop point, and a driver who has already said yes."
+          className="block aspect-video h-auto w-full"
+        />
+      </div>
+      <figcaption className="mt-2.5 text-[12px] leading-[1.5] text-ink-faint">Concept screens. All data is simulated.</figcaption>
+    </figure>
+  );
+}
+
 /* Chapter 1 opens here: the USP, six value cards with honest status tags,
    the card for the ride app, five taps, and the way into the pilot app. */
 export function ConceptOnePage() {
@@ -410,7 +442,8 @@ export function ConceptOnePage() {
       <Reveal className="mt-5">
         <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
           <h3 className="m-0 text-[clamp(19px,2.2vw,26px)] font-extrabold leading-[1.15] tracking-[-0.6px]">{CONCEPT.howTitle}</h3>
-          <ol className="m-0 mt-5 grid list-none gap-6 p-0 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3 sm:gap-x-10">
+          <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10">
+          <ol className="m-0 grid list-none gap-6 p-0 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3 sm:gap-x-10 lg:grid-flow-row lg:grid-cols-1 lg:grid-rows-none">
             {CONCEPT.steps.map((st, i) => {
               const last = i === CONCEPT.steps.length - 1;
               const colEnd = i === 2;
@@ -418,7 +451,7 @@ export function ConceptOnePage() {
                 <li key={st.title} className="relative flex gap-4">
                   {!last && (
                     <span
-                      className={`absolute bottom-[-18px] left-[17px] top-10 border-l-2 border-dashed border-[#C7D9FB] ${colEnd ? "sm:hidden" : ""}`}
+                      className={`absolute bottom-[-18px] left-[17px] top-10 border-l-2 border-dashed border-[#C7D9FB] ${colEnd ? "sm:hidden lg:block" : ""}`}
                       aria-hidden="true"
                     />
                   )}
@@ -432,6 +465,8 @@ export function ConceptOnePage() {
               );
             })}
           </ol>
+          <FilmLoop />
+          </div>
           <p className="m-0 mt-6 text-[13px] leading-[1.55] text-ink-faint">
             {CONCEPT.howNote}{" "}
             <a href="#flow" className="font-bold text-brand hover:underline">
