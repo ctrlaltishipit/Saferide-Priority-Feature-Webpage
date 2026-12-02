@@ -14,8 +14,8 @@ const CALLOUT_B = [
 ];
 const CALLOUT_C = [
   { t: "Shared with Ananya & Meera", fg: "#0E8345", bg: "#EAF6EF", border: "#BFE6CE" },
-  { t: "Check-in arms 5 min after drop", fg: "#1E6091", bg: "#EFF4FE", border: "#C7D9FB" },
-  { t: "Tracking link expires in 30:00", fg: "#7A4E00", bg: "#FFF1D6", border: "#F0DCC8" },
+  { t: "Check-in after you arrive", fg: "#1E6091", bg: "#EFF4FE", border: "#C7D9FB" },
+  { t: "Link closes 30 min after she's in", fg: "#7A4E00", bg: "#FFF1D6", border: "#F0DCC8" },
 ];
 
 function NightCity() {
@@ -150,13 +150,14 @@ export default function Hero() {
         </h1>
         <p className="hero-lede mb-2.5 max-w-[470px] text-[13.5px] leading-[1.55] text-ink-soft [text-wrap:pretty] sm:mb-3 sm:text-[clamp(14px,1.9vh,15.5px)] sm:leading-[1.6]">
           At midnight in Hyderabad, a woman booking a cab runs her own safety
-          check by hand. SafeRide Priority is one toggle inside the Uber app
-          that does it for her before the door closes: a plain brief, a safer
-          drop point, a driver who has already committed, and a circle that
-          knows without asking.
+          check by hand. SafeRide Priority is a design for one switch at
+          booking that plans the ride from pickup to her door: a driver who
+          has already said yes, a lit place to step out, the people she picks
+          told, and one tap when she&apos;s in. It is a design concept, and the
+          pilot has not run.
         </p>
         <ul className="mb-2.5 flex max-w-[470px] flex-wrap gap-1 text-[11px] font-semibold sm:mb-3 sm:gap-1.5 sm:text-[11.5px]">
-          {["8 PM to 5 AM, any hour for emergencies", "Every ride type except Parcel", "Immediate priority for female riders"].map((t) => (
+          {["8 PM to 5 AM", "Never blocks a trip", "Nothing shared until you agree"].map((t) => (
             <li key={t} className="rounded-full border border-line bg-white px-2.5 py-[3px]">
               {t}
             </li>

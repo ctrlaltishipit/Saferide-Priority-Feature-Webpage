@@ -1,9 +1,9 @@
 import { Reveal } from "../ui";
 import RoadmapClient from "./RoadmapClient";
-import { SectionHeader } from "./primitives";
+import { SectionHeader, Src } from "./primitives";
 import { GlowCard } from "./Motion";
 import { RippleFigure, RoadFigure } from "./Figures";
-import { ABOUT, ASK, CHAPTERS, IMPACT, PORTABLE, ROADMAP, STOP_RULES } from "@/content/case";
+import { ABOUT, ASK, CHAPTERS, IMPACT, NCW_TABLE, PORTABLE, ROADMAP, STOP_RULES, type NcwStatus } from "@/content/case";
 
 /* ────────────────── Chapter 4: the ask ──────────────────
    The road ahead, the ask with its opportunity cost, the stop rules, the
@@ -20,20 +20,13 @@ export function Roadmap() {
       />
       <RoadmapClient />
 
-      {/* built for Uber first, made for every riding app */}
+      {/* one layer, any ride app */}
       <Reveal className="mt-4 rounded-2xl bg-black p-6 text-white sm:p-7">
         <div className="grid gap-5 sm:grid-cols-[1.2fr_1fr] sm:items-center">
           <div>
             <div className="text-[11px] font-bold tracking-[1.8px] text-[#8FB0FF]">ONE LAYER, ANY APP</div>
             <div className="mt-2 text-[clamp(20px,2.4vw,28px)] font-extrabold leading-[1.15] tracking-[-0.6px]">{PORTABLE.title}</div>
             <p className="m-0 mt-2 max-w-[560px] text-[13.5px] leading-[1.6] text-[#C9C9C9]">{PORTABLE.text}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {PORTABLE.apps.map((a) => (
-                <span key={a} className="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold">
-                  {a}
-                </span>
-              ))}
-            </div>
           </div>
           <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 sm:justify-end">
             {PORTABLE.path.map((step, i) => (
@@ -49,9 +42,53 @@ export function Roadmap() {
           </ol>
         </div>
       </Reveal>
+
+      {/* what the NCW asked for at night, and where SafeRide Priority stands */}
+      <Reveal className="mt-4">
+        <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+          <table className="w-full min-w-[620px] border-collapse text-left text-[13px] leading-[1.5]">
+            <caption className="px-5 pb-2 pt-5 text-left text-[15px] font-extrabold tracking-[-0.2px] text-ink">
+              {/* on phones the table scrolls sideways; the caption stays in view */}
+              <span className="sticky left-5 inline-block max-w-[calc(100vw-80px)] sm:max-w-none">{NCW_TABLE.caption}</span>
+            </caption>
+            <thead>
+              <tr className="border-b border-line">
+                {NCW_TABLE.head.map((h) => (
+                  <th key={h} scope="col" className="px-5 py-2.5 text-[10.5px] font-bold tracking-[1.2px] text-ink-faint">
+                    {h.toUpperCase()}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {NCW_TABLE.rows.map((r) => (
+                <tr key={r.measure} className="border-b border-line last:border-b-0">
+                  <td className="px-5 py-3 font-semibold text-ink">{r.measure}</td>
+                  <td className="px-5 py-3 text-ink-soft">{r.stands}</td>
+                  <td className="px-5 py-3">
+                    <span className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[1px] ${NCW_PILL[r.status]}`}>
+                      {NCW_TABLE.statusLabel[r.status]}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <Src k="ncw" />
+          <span className="text-[11.5px] text-ink-faint">{NCW_TABLE.note}</span>
+        </div>
+      </Reveal>
     </div>
   );
 }
+
+const NCW_PILL: Record<NcwStatus, string> = {
+  built: "bg-[#EAF6EF] text-safe-dark",
+  proposed: "bg-[#FFF1D6] text-caution-dark",
+  out: "bg-[#EEEEEE] text-ink-soft",
+};
 
 export function TheAsk() {
   return (

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Reveal } from "./ui";
-import { SourceSnippet } from "./case/primitives";
+import { SourceLine, SourceSnippet } from "./case/primitives";
+import { sourceByUrl } from "@/content/case";
 
 /* ───────────────────────────── Ticker ───────────────────────────── */
 const TICKER = [
@@ -39,10 +39,10 @@ export function Ticker() {
   );
 }
 
-/* ───────────────────────────── Stats ───────────────────────────── */
-/* The research cards carry their source on the front: a screenshot that opens the original,
-   that opens in a new tab. The product cards stay plain. */
-const STATS: {
+/* ───────────────────────────── Stat card ───────────────────────────── */
+/* A research card that carries its source on the front: a screenshot that
+   opens the original in a new tab. */
+type StatItem = {
   big: string;
   text: string;
   cls: string;
@@ -53,52 +53,9 @@ const STATS: {
   sourceName?: string;
   sourceNote?: string;
   sourceUrl?: string;
-}[] = [
-  {
-    big: "4 in 10",
-    text: "women said they feel unsafe in their cities, and that feeling grows after dark, as reported in the NARI 2025 study.",
-    cls: "bg-mist",
-    textCls: "text-ink-soft",
-    hintCls: "text-[#9AA0A6]",
-    pillCls: "bg-black text-white",
-    sourceName: "NARI 2025 · National Commission for Women",
-    sourceNote: "The National Annual Report and Index on Women's Safety found 40% of urban women feel unsafe, and that the feeling grows after dark.",
-    sourceUrl: "https://feminisminindia.com/2025/09/05/what-does-it-mean-to-feel-safe-nari-report-2025-on-womens-safety-in-indian-cities/",
-  },
-  {
-    big: "31 cities",
-    text: "12,770 women surveyed across India in the study grounding the problem.",
-    cls: "bg-mist",
-    textCls: "text-ink-soft",
-    hintCls: "text-[#9AA0A6]",
-    pillCls: "bg-black text-white",
-    sourceName: "NARI 2025 · survey methodology",
-    sourceNote: "The NARI 2025 study surveyed 12,770 women across 31 Indian cities to build its safety index.",
-    sourceUrl: "https://www.insightsonindia.com/2025/08/29/nari-2025-report/",
-  },
-  {
-    big: "82%",
-    text: "of app taxi users say drivers cancel on them, and 74% say it happens after the driver hears the destination.",
-    cls: "bg-brand text-white",
-    textCls: "text-[#D6E4FE]",
-    hintCls: "text-[#B9CEFA]",
-    pillCls: "bg-white text-black",
-    sourceName: "LocalCircles survey · Business Standard, Aug 2026",
-    sourceNote:
-      "A LocalCircles survey of app taxi users found 82% experience driver cancellations and 74% say the cancel follows the driver hearing the destination. 76% back Maharashtra-style penalties.",
-    sourceUrl:
-      "https://www.business-standard.com/india-news/app-taxi-users-back-maharashtra-style-penalty-for-driver-cancellations-126080300462_1.html",
-  },
-  {
-    big: "8 PM–5 AM",
-    text: "the hours this case is about, and the window where SafeRide Priority reviews the ride plan. Emergency, medical and urgent trips can use it at any hour.",
-    cls: "bg-black text-white",
-    textCls: "text-[#A6A6A6]",
-    smaller: true,
-  },
-];
+};
 
-function StatCard({ s, delay }: { s: (typeof STATS)[number]; delay: number }) {
+function StatCard({ s, delay }: { s: StatItem; delay: number }) {
   const dark = s.cls.includes("text-white");
   return (
     <Reveal delay={delay} className={`flex h-full flex-col rounded-2xl p-6 ${s.cls}`}>
@@ -113,7 +70,11 @@ function StatCard({ s, delay }: { s: (typeof STATS)[number]; delay: number }) {
       {s.sourceUrl && (
         <div className="mt-auto pt-4">
           <div className={`mb-1.5 text-[10.5px] font-bold tracking-[1.4px] ${s.hintCls}`}>SOURCE</div>
-          <SourceSnippet url={s.sourceUrl} compact dark={dark} />
+          {sourceByUrl(s.sourceUrl) || !s.sourceName ? (
+            <SourceSnippet url={s.sourceUrl} compact dark={dark} />
+          ) : (
+            <SourceLine label={s.sourceName} url={s.sourceUrl} dark={dark} />
+          )}
           {s.sourceNote && <div className={`mt-2 text-[11.5px] leading-[1.45] ${s.hintCls}`}>{s.sourceNote}</div>}
         </div>
       )}
@@ -121,24 +82,9 @@ function StatCard({ s, delay }: { s: (typeof STATS)[number]; delay: number }) {
   );
 }
 
-export function Stats() {
-  return (
-    <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
-      {STATS.map((s, i) => (
-        /* mobile: the cards deck up and cover each other on scroll,
-           and every card wears the travelling border beam */
-        <div key={s.big} className="sticky sm:static" style={{ top: 64 + i * 8, zIndex: i + 1 }}>
-          <div className="beam h-full">
-            <StatCard s={s} delay={i * 0.08} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* ───────────────────────────── Problem ───────────────────────────── */
-function JugglingIllustration() {
+/* ─────────────────────── The juggling illustration ─────────────────────── */
+/* Used by "The second job" right after the hero. */
+export function JugglingIllustration() {
   return (
     <svg
       viewBox="0 0 480 340"
@@ -291,45 +237,6 @@ function JugglingIllustration() {
         </g>
       </g>
     </svg>
-  );
-}
-
-export function Problem() {
-  return (
-    <div className="mt-14 grid items-center gap-8 sm:mt-24 sm:gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
-      <Reveal variant="left">
-        <h2 className="mb-4 text-[clamp(30px,4vw,52px)] font-extrabold leading-[1.06] tracking-[-1.5px]">
-          The safety plan is manual, and it happens at the worst moment.
-        </h2>
-        <p className="mb-3 text-base leading-[1.65] text-ink-soft [text-wrap:pretty]">
-          Women navigating cities at night often assemble a plan by hand: check
-          driver details, share trip links, call someone, pick a visible gate
-          instead of the exact destination, keep contacts updated.
-        </p>
-        <p className="mb-5 text-base leading-[1.65] text-ink-soft [text-wrap:pretty]">
-          The platform already ships a strong safety toolkit: SOS, trip sharing,
-          RideCheck, trip PINs, audio recording and a 24x7 safety line. The
-          features exist. The booking flow still leaves riders juggling those
-          tools alone at midnight.
-        </p>
-        <div className="rounded-r-xl border-l-4 border-brand bg-mist px-[18px] py-[15px] text-[14.5px] leading-[1.6]">
-          <div className="mb-1 text-[10.5px] font-bold tracking-[1.4px] text-brand">THE PROBLEM HYPOTHESIS</div>
-          Women should not need to build a safety plan by hand every time they
-          book a late-night ride. The app can turn what it already knows into
-          plain choices <strong>before</strong> the trip begins, with no promise
-          that any system can guarantee her safety.
-        </div>
-      </Reveal>
-      <div>
-        <Reveal variant="right" className="rounded-3xl bg-mist p-[clamp(16px,3vw,34px)]">
-          <JugglingIllustration />
-        </Reveal>
-        <div className="mt-2.5 text-xs text-[#A6A6A6]">
-          Six apps open, a checklist run by hand, one tired rider. That is
-          tonight&apos;s manual safety plan.
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -672,23 +579,22 @@ function PreRideCheckScene() {
   );
 }
 
-/* The "4 in 10" NARI card lives in the chapter 1 Stats row now, so this
-   strip carries only the two facts that are not shown elsewhere. */
+/* The "4 in 10" NARI line lives in the chapter 1 summary, so this strip
+   carries only the two facts that are not shown elsewhere. */
 const INDIA_FACTS = [
   {
     big: "4 in 10",
     hidden: true,
-    text: "women in Indian cities said they feel unsafe, and the feeling grows after dark.",
-    src: "NARI 2025 · National Commission for Women",
+    text: 'women in Indian cities rate their city "not so safe" or "unsafe".',
+    src: "NARI 2025, as reported by The Hindu",
     note: "The National Annual Report and Index on Women's Safety surveyed 12,770 women across 31 Indian cities.",
-    url: "https://www.insightsonindia.com/2025/08/29/nari-2025-report/",
+    url: "https://www.thehindu.com/news/national/mumbai-kohima-safest-for-women-patna-jaipur-delhi-least-safe-says-national-annual-report-and-index-on-womens-safety-report/article69984852.ece",
   },
   {
-    big: "92%",
-    text: "of women riders in India said emergency support during the ride matters to them.",
-    src: "Statista · 2023 India survey",
-    note: "A 2023 survey of ride-hailing users in India on which safety features matter most, split by gender.",
-    url: "https://www.statista.com/statistics/1454958/india-importance-of-ride-hailing-safety-features-by-gender/",
+    big: "Nearly 9 in 10",
+    text: "women riders in one study said safety features in the app matter: trip details, checking the driver, emergency support.",
+    src: "Oxford Economics, Dec 2023 · a study run with a ride-hailing platform, five metros",
+    url: "https://www.oxfordeconomics.com/wp-content/uploads/2023/12/OE_Uber_India_Final-Report.pdf",
   },
   {
     big: "331",
@@ -768,7 +674,7 @@ export function Architecture() {
               "One pre-ride check, done before you board",
               "A committed pickup: the driver accepts before you see the match",
               "One tap says why you ride: emergency, medical, urgent, work",
-              "A priority queue that puts urgent and hospital trips first, any hour",
+              "A priority queue that puts urgent and hospital trips first",
               "Driver alerted before pickup when a female rider is on",
               "Safer, staffed drop points suggested up front",
               "Contact SMS with driver, plate, PIN and live GPS",

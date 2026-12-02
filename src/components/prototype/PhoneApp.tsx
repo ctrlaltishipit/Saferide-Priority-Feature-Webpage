@@ -8,7 +8,6 @@ import {
   FEMALE_RIDER_GPS_NOTE,
   MATCH_COMMIT_NOTE,
   OUTSTATION_DROPS,
-  REASON_ANY_HOUR_NOTE,
   REASON_PRIVACY_NOTE,
   REASON_QUEUE_LABELS,
   REASON_TIER_LINES,
@@ -701,8 +700,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
               {!inWindow && !tripReason(s.reason).anyHour && (
                 <div className="mt-2 rounded-[10px] border border-[#F0DCC8] bg-[#FFF1D6] px-3 py-2.5 text-xs leading-[1.5] text-[#7A4E00]" style={{ animation: "slideup .25s ease" }}>
                   SafeRide Priority is available for rides between 8 PM and 5 AM. Pick a time in that
-                  window, or mark the trip emergency, medical or urgent to use it at any hour. You can
-                  still book normally.
+                  window. You can still book normally.
                 </div>
               )}
               {/* Rules 35 to 40: why this ride. One tap sets the queue,
@@ -711,7 +709,7 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                 <div className="mt-2 rounded-[14px] border-[1.5px] border-[#E2E2E2] p-3.5">
                   <div className="text-[15px] font-bold">Why this ride?</div>
                   <div className="mt-[3px] text-[12.5px] leading-[1.5] text-ink-faint">
-                    One tap sets your place in the priority queue. {REASON_ANY_HOUR_NOTE}
+                    One tap sets your place in the priority queue.
                   </div>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {TRIP_REASONS.map((r) => {
@@ -758,7 +756,6 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                     </div>
                     <div className="mt-0.5 text-xs leading-[1.5] text-[#3D4E6B]">
                       {REASON_TIER_LINES[tripReason(s.reason).tier]}
-                      {tripReason(s.reason).anyHour ? " Works at any hour, day or night." : ""}
                     </div>
                     <div className="mt-1 text-[10.5px] leading-[1.45] text-ink-faint">{REASON_PRIVACY_NOTE}</div>
                   </div>
@@ -1064,7 +1061,6 @@ export default function PhoneApp({ scenario, riderName, showNoResponse, onStepCh
                   </div>
                   <div className="text-right">
                     <div className="text-base font-extrabold">₹269</div>
-                    <div className="text-[11px] font-bold text-brand-dark">+₹20</div>
                     {s.match === "priority" && <div className="text-[11px] font-bold text-[#0D1827]">Selected ✓</div>}
                   </div>
                 </div>

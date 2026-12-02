@@ -47,7 +47,7 @@ const ROWS: {
   },
   {
     label: jobLabel(4),
-    off: "Drivers cancel when they hear the destination, and the night search drags on.",
+    off: "Drivers cancel after learning the trip pays less, and the night search drags on.",
     on: "A committed pickup: the driver accepts before you see the match. A cancel means an instant first-in-line rematch.",
     offIcon: "none",
     onIcon: "auto",
@@ -143,7 +143,7 @@ export default function Comparison() {
           }}
         >
           {on
-            ? "One flow · under 2 minutes · you stay in control"
+            ? "One flow · designed for under 2 minutes · you stay in control"
             : "5 apps · 6 decisions · all manual, all at midnight"}
         </span>
       </div>

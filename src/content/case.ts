@@ -44,11 +44,11 @@ export const CHAPTERS: ChapterMeta[] = [
     short: "Introduction",
     title: "At midnight, she runs her own safety check by hand.",
     question: "The problem, my thesis, and what this case covers.",
-    verdict: "One toggle before pickup can replace six manual steps. Built by one person. Tested with nobody yet.",
+    verdict: "One switch at booking could take six manual steps off her. Built by one person. Tested with nobody yet.",
     summary: [
-      "Women booking cabs after 8 PM in Hyderabad check the driver, share the trip and text a friend by hand. 4 in 10 fear the ride.",
-      "Every safety tool Uber ships starts once the car is moving. The minutes before booking stay empty.",
-      "My thesis: one toggle that does the checking before pickup, and a driver who has already committed to the trip.",
+      'Women I know in Hyderabad check the driver, share the trip and text a friend by hand when they book a cab after 8 PM. 4 in 10 women in Indian cities rate their city "not so safe" or "unsafe" (NARI 2025, as reported by The Hindu).',
+      "The safety tools that exist work during the ride or once she asks for help. Nothing makes sure the car comes or plans where she steps out.",
+      "My thesis: one switch at booking that plans the ride from pickup to her door, with a driver who has already said yes.",
     ],
     status: "live",
   },
@@ -60,7 +60,7 @@ export const CHAPTERS: ChapterMeta[] = [
     short: "Background",
     title: "One person, one city, one gap nobody is filling.",
     question: "Who is building this, who it is for, and the market it sits in.",
-    verdict: "A solo founder, four people in one night ride, and a night market of about 2 lakh rides where every app works after the car moves.",
+    verdict: "A solo founder, four people in one night ride, and a night market of about 2 lakh rides (my estimate) where nothing makes sure the car comes or plans her walk home.",
     summary: [
       "I am Deekshitha Sreerala. Every part of this case, from the research to the pilot app you can open, is my own work.",
       "Four people share one night ride: the rider, the contact who waits, the driver, and the platform that decides.",
@@ -176,6 +176,219 @@ export const PILOT_APP_URL = "https://saferide-priority-app.vercel.app";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/deekshitha-sreerala/";
 
+/* ── named sources: the line shown under a figure, and where it opens ── */
+export type SourceKey =
+  | "yougov"
+  | "bsCancels"
+  | "orf"
+  | "hindu"
+  | "ncw"
+  | "etHc"
+  | "tsafe"
+  | "deloitte"
+  | "oxford"
+  | "bsDrivers"
+  | "worldbank"
+  | "wbDelhi";
+
+export const SOURCE_LINES: Record<SourceKey, { label: string; url: string }> = {
+  yougov: {
+    label: "YouGov, 4 Nov 2020 · about 700 women, online, Oct 2020",
+    url: "https://yougov.com/articles/32860-most-urban-indian-women-feel-unsafe-while-walking-",
+  },
+  bsCancels: {
+    label: "LocalCircles survey, 2025, as reported by Business Standard, 3 Aug 2026",
+    url: "https://www.business-standard.com/india-news/app-taxi-users-back-maharashtra-style-penalty-for-driver-cancellations-126080300462_1.html",
+  },
+  orf: {
+    label: "Observer Research Foundation, Women on the Move, May 2021 · 4,262 women, 140 cities, online, 2019 to 2020",
+    url: "https://www.orfonline.org/public/uploads/posts/pdf/ORF_Monograph_WomenOnTheMove.pdf",
+  },
+  hindu: {
+    label: "NARI 2025, as reported by The Hindu, 28 Aug 2025 · 12,770 women, 31 cities",
+    url: "https://www.thehindu.com/news/national/mumbai-kohima-safest-for-women-patna-jaipur-delhi-least-safe-says-national-annual-report-and-index-on-womens-safety-report/article69984852.ece",
+  },
+  ncw: {
+    label: "National Commission for Women, Guidelines for Safety of Women Passengers Using App-Based and Digital Transport Mobility Services, October 2026",
+    url: "https://cdn.ncw.gov.in/wp-content/uploads/2026/10/Guidelines-for-Safety-of-Women-Passengers-Using-App-Based-and-Digital-Transport-Mobility-Services.pdf",
+  },
+  etHc: {
+    label: "The Economic Times (PTI), 30 Sep 2026",
+    url: "https://economictimes.indiatimes.com/news/india/make-the-apps-accountable-delhi-hc-puts-uber-ola-rapido-on-notice-over-womens-safety/articleshow/134595443.cms",
+  },
+  tsafe: {
+    label: "Women Safety Wing, Telangana State Police, T-Safe page",
+    url: "https://womensafetywing.telangana.gov.in/women-safety-apps/t-safe/",
+  },
+  deloitte: {
+    label: "Deloitte, Women @ Work 2024, press release, 25 Apr 2024 · 500 Indian respondents; includes safety at work",
+    url: "https://www.deloitte.com/in/en/about/press-room/women-working-with-gender-equality-leading-organisations-have-three-times-higher-loyalty.html",
+  },
+  oxford: {
+    label: "Oxford Economics, Ride-hailing: a platform for women's economic opportunity in India, Dec 2023 · a study run with a ride-hailing platform, five metros",
+    url: "https://www.oxfordeconomics.com/wp-content/uploads/2023/12/OE_Uber_India_Final-Report.pdf",
+  },
+  bsDrivers: {
+    label: "Company figures, as reported by Business Standard, 27 Nov 2024",
+    url: "https://www.business-standard.com/companies/news/uber-introduces-new-safety-measures-primarily-focusing-on-female-users-124112701083_1.html",
+  },
+  worldbank: {
+    label: "World Bank, Policy Research Working Paper 9731, July 2021",
+    url: "https://openknowledge.worldbank.org/handle/10986/36004",
+  },
+  wbDelhi: {
+    label: "World Bank project document, Study of Gender Mobility Pattern to Inform Delhi SNB NaMo Bharat Corridor, 4 June 2025 · Delhi region, 3,000 people surveyed by phone, half of them women",
+    url: "https://documents1.worldbank.org/curated/en/099060425063610382/pdf/P177653-45fb904f-cfb2-4d14-981a-dd223ecd3819.pdf",
+  },
+};
+
+/* ── the second job: the night, before the case ── */
+export const SECOND_JOB = {
+  eyebrow: "THE SECOND JOB",
+  title: "The cab is booked. Now the second job starts.",
+  paragraphs: [
+    `It's past midnight. You set the drop at the gate with the light and the guard, because your own lane is dark. You read the plate twice. You send the trip link again, "sorry, one more time", to someone who will now stay up for you. You keep the map open while the battery falls, and you type "reached" before your bag is down, because that one word is the only way anyone knows you're home. Some nights the driver calls to ask where you're going, then cancels, and you start again on the kerb. You've stayed on a call the whole way. You've paid a little extra and hoped. You've left the party first.`,
+    `Your app may already share late trips, and Hyderabad's police will watch a ride if you ask. None of it makes sure the car comes, plans where you step out, or tells anyone when you're indoors. So the plan is yours, made by hand, at the end of a long day.`,
+  ],
+  stats: [
+    {
+      big: "48%",
+      line: "of urban Indian women surveyed felt unsafe getting a taxi or ride share alone at night. 52% keep family or friends told where they are.",
+      src: "yougov" as SourceKey,
+    },
+    {
+      big: "82%",
+      line: "of app cab users had a driver cancel on them in 2025, up from 75% in 2023.",
+      src: "bsCancels" as SourceKey,
+    },
+    {
+      big: "9 in 10",
+      line: "women in one national survey felt most unsafe travelling after 8 PM. That is why SafeRide Priority switches on at 8.",
+      src: "orf" as SourceKey,
+    },
+  ],
+  paired: {
+    text: "In a survey in the Delhi region, 13% of the women who gave a return time said between 9 PM and midnight. Of the men who gave one, 92% did.",
+    src: "wbDelhi" as SourceKey,
+  },
+  hypothesis: {
+    label: "THE PROBLEM HYPOTHESIS",
+    before: "Women should not need to build a safety plan by hand every time they book a late-night ride. The app can turn what it already knows into plain choices ",
+    strong: "before",
+    after: " the trip begins, with no promise that any system can guarantee her safety.",
+  },
+  caption: "Six apps open, a checklist run by hand, one tired rider. That is tonight's manual safety plan.",
+  note: "A composite night, drawn from public reviews and women I know. Persona names are fictional, and no interviews have run yet. Each figure carries its survey under it.",
+};
+
+/* ── the concept on one page: what, how, and the call to action ── */
+export type ConceptGlyph = "car" | "pin" | "people" | "check" | "share" | "timer";
+export interface ValueCard {
+  tags: ("prototype" | "soon")[];
+  glyph: ConceptGlyph;
+  headline: string;
+  line: string;
+  soon?: string;
+}
+
+export const CONCEPT = {
+  eyebrow: "THE CONCEPT ON ONE PAGE",
+  title: "One switch at booking plans your late ride, from pickup to your door.",
+  sub: "SafeRide Priority is a design for one switch inside a ride app's booking flow, from 8 PM to 5 AM. It answers the questions you answer by hand today, before the car arrives: will it come, who is driving, where will I step out, who knows, and when is it over. Every safety tool the app already ships stays where it is. Switch it off and the ride books as usual.",
+  status: "An independent design concept and feature proposal. The pilot has not run. All data and interactions are simulated.",
+  cards: [
+    {
+      tags: ["prototype"],
+      glyph: "car",
+      headline: "A driver who has already said yes.",
+      line: "The driver accepts your trip before you see the match. If anything changes, you're rematched first in line, and Standard stays one tap away.",
+    },
+    {
+      tags: ["prototype"],
+      glyph: "pin",
+      headline: "A lit, staffed place to step out.",
+      line: "Up to three staffed, well-lit places within about 300 m, each with its walk and the minutes it adds. Your own drop stays one tap away, and nothing is said about your street.",
+    },
+    {
+      tags: ["prototype"],
+      glyph: "people",
+      headline: "The person waiting knows who's driving.",
+      line: "After you agree, the people you pick get the driver, car, plate, PIN and where you'll step out, with a live link. You can close the map and save your battery.",
+    },
+    {
+      tags: ["prototype", "soon"],
+      glyph: "check",
+      headline: "Home means indoors.",
+      line: `One tap on "Did you reach safely?" tells your people you're in, and no alerts are sent.`,
+      soon: "Coming soon to the prototype: the check-in arrives when your walk should be over.",
+    },
+    {
+      tags: ["prototype"],
+      glyph: "share",
+      headline: "Every share is your yes.",
+      line: "Nothing is shared until you tick one plain line on that trip. The driver sees a priority flag, never your reason, and the link closes 30 minutes after you're in.",
+    },
+    {
+      tags: ["prototype"],
+      glyph: "timer",
+      headline: "When the ride can't wait.",
+      line: "Pick why you're riding. Emergency and medical trips go to the top of the queue, and the driver never sees why. In an emergency, call 112 first.",
+    },
+  ] as ValueCard[],
+  buyer: {
+    headline: "The tools you already ship, put in order at booking.",
+    line: "One opt-in layer for any ride app. It covers two of the five night-time measures the National Commission for Women listed in October 2026, and proposes a third.",
+    link: "See the ask →",
+  },
+  howTitle: "How it works, in five taps.",
+  steps: [
+    { title: "Switch it on when you book.", text: "From 8 PM to 5 AM it sits on the booking sheet. Say why you're riding in one tap, if you want to." },
+    { title: "Read tonight's trip in plain words.", text: "A short brief says what tonight's trip looks like and why. When it doesn't have enough map data, it says so." },
+    { title: "Choose where to step out and who drives.", text: "Pick a lit, staffed place near your drop or keep your own. See the trade before you choose: a driver who has already said yes, about 4 minutes longer." },
+    { title: "Pick who knows.", text: "Tick the people who get this trip after one plain consent line. They get the driver, plate, PIN and where you'll step out." },
+    { title: "Tap once when you're in.", text: `"Did you reach safely?" One tap tells your people, and the link closes 30 minutes later.` },
+  ],
+  howNote: "Designed to take under two minutes. The pilot would time it.",
+  howLink: "See all seven steps →",
+  closing: "It never blocks a trip, never calls a street unsafe, and never shares before you agree.",
+  cta: "Try the pilot app →",
+  secondary: "Watch it think",
+};
+
+/* ── the person waiting ── */
+export const PERSON_WAITING = {
+  eyebrow: "THE PERSON WAITING",
+  title: "Every late ride has a second person in it.",
+  body: `A sister, a roommate, a parent, awake with the chat open, asking "reached?" every twenty minutes. She gets a screenshot or a dot on a map, and no idea where you'll step out, when to expect "reached", or what to do if it doesn't come. The car stops at the gate, and the word still hasn't come. She needs three things: who is driving, where you are, and when you're in.`,
+  proof1Big: "52%",
+  proof1: "of urban Indian women surveyed keep family or friends informed of their whereabouts.",
+  proof2: "In October 2026, India's National Commission for Women asked app cab platforms to offer opt-in sharing with trusted contacts on night trips.",
+  prototype: "After you agree, she gets the driver, car, plate, PIN and the place you'll step out in one message, with a live link and buttons to call you, the driver or the safety line. Simulated in the prototype, on one phone.",
+};
+
+/* ── why a ride app would add it (top of Industry 101) ── */
+export const WHY_RIDE_APP = {
+  label: "WHY A RIDE APP WOULD ADD IT",
+  body: "In October 2026 the National Commission for Women asked app cab platforms for night-time measures, among them opt-in sharing with trusted contacts, closer control-centre monitoring and a safe drop away from isolated spots. Days earlier, the Delhi High Court put three ride apps on notice over women's safety. Trip sharing, route checks and an SOS link to the police already exist on at least one major app, and Hyderabad's police run a ride watch, T-Safe, that asks the rider to confirm she's safe every 15 minutes. The gap is the minutes before pickup, when she is planning alone. SafeRide Priority is one opt-in layer for that gap.",
+  etHcLabel: "Delhi High Court notice: The Economic Times (PTI), 30 Sep 2026",
+};
+
+/* ── what the NCW asked for at night, and where SafeRide Priority stands ── */
+export type NcwStatus = "built" | "proposed" | "out";
+export const NCW_TABLE = {
+  caption: "What the NCW asked for at night, and where SafeRide Priority stands",
+  head: ["NCW night-time measure (October 2026)", "Where SafeRide Priority stands", "Status"],
+  rows: [
+    { measure: "Driver photo check at trip start", stands: "The platform's own", status: "out" as NcwStatus },
+    { measure: "Steps against driver intoxication", stands: "The platform's own", status: "out" as NcwStatus },
+    { measure: "Opt-in sharing with trusted contacts", stands: "Safety Circle, after her yes on each trip", status: "built" as NcwStatus },
+    { measure: "Closer control-centre monitoring", stands: "A trip link a police ride watch could pick up at booking", status: "proposed" as NcwStatus },
+    { measure: "Safe-drop option, no drop at isolated spots", stands: "Places to step out, offered and never forced; her own drop kept", status: "built" as NcwStatus },
+  ],
+  statusLabel: { built: "In the prototype, simulated", proposed: "Proposed, later stage", out: "Not in scope" } as Record<NcwStatus, string>,
+  note: "Advisory guidelines sent to all states.",
+};
+
 export const FOUNDER = {
   name: "Deekshitha Sreerala",
   role: "Solo founder. The whole team.",
@@ -189,7 +402,7 @@ export const FOUNDER = {
 };
 
 export const JOURNEY: { step: string; text: string }[] = [
-  { step: "Noticed the ritual", text: "Women I know book a cab after dark and run the same five checks by hand. Then I found that 4 in 10 say they fear the ride." },
+  { step: "Noticed the ritual", text: "Women I know book a cab after dark and run the same five checks by hand. Then I found that 4 in 10 women in Indian cities rate their city \"not so safe\" or \"unsafe\"." },
   { step: "Read what riders wrote", text: "29 public reviews across five apps and six news reports, 2014 to 2026. The same headline, twelve years apart." },
   { step: "Wrote the rules first", text: "84 plain rules for what the product does and never does, before a single screen. They still decide every value on every screen." },
   { step: "Built it, twice over", text: "A guided prototype that explains each screen, and a pilot app you can open hands-on. Same rules, same eight screens. Six decisions changed along the way." },
@@ -224,7 +437,7 @@ export interface Iteration {
 
 export const ITERATIONS: Iteration[] = [
   { from: "A safety score out of 100", to: "Four plain categories with two to four reasons", why: "A number claims a precision the system lacks. A label with reasons invites a question.", screen: 2 },
-  { from: "A 10 PM to 5 AM window", to: "8 PM to 5 AM, and any hour for emergency, medical and urgent trips", why: "A ride booked at 8 PM ends well past 10. Emergencies do not check the clock.", screen: 1 },
+  { from: "A 10 PM to 5 AM window", to: "8 PM to 5 AM, with any hour for emergency, medical and urgent trips planned for the next build", why: "A ride booked at 8 PM ends well past 10. Emergencies do not check the clock.", screen: 1 },
   { from: "Safety only", to: "Safety and reliability: the committed pickup", why: "82% of riders say drivers cancel on them. The ride that never comes is the same fear, in a different shape.", screen: 4 },
   { from: "A share-trip link", to: "A Safety Circle with a saved policy and the contact's own tracking view", why: "The person waiting needs the plate, the driver, and a clear signal for when to worry.", screen: 5 },
   { from: "A toggle and nothing else", to: "One tap that says why you ride, with an Other box", why: "The reason sets the queue. Hospital runs go first. The driver sees a flag, never the reason.", screen: 1 },
@@ -327,26 +540,26 @@ export const GATE_1: Gate = {
   question: "Is the problem real, big, and still open on Uber?",
   know: [
     {
-      text: "The fear is measured. 4 in 10 urban women feel unsafe, more so after dark.",
-      url: "https://feminisminindia.com/2025/09/05/what-does-it-mean-to-feel-safe-nari-report-2025-on-womens-safety-in-indian-cities/",
+      text: 'The fear is measured. 4 in 10 women in Indian cities rate their city "not so safe" or "unsafe" (NARI 2025, as reported by The Hindu).',
+      url: "https://www.thehindu.com/news/national/mumbai-kohima-safest-for-women-patna-jaipur-delhi-least-safe-says-national-annual-report-and-index-on-womens-safety-report/article69984852.ece",
     },
     {
-      text: "The no-show is measured. 82% see drivers cancel, 74% after the destination is heard.",
+      text: "The no-show is measured. 82% see drivers cancel; 74% had drivers cancel after learning the payment would be digital, the destination was inconvenient, or both.",
       url: "https://www.business-standard.com/india-news/app-taxi-users-back-maharashtra-style-penalty-for-driver-cancellations-126080300462_1.html",
     },
     {
-      text: "Uber India's safety toolkit is deep, and every tool starts after the car does.",
+      text: "The safety toolkit on the big ride apps is deep. None of it makes sure the car comes or plans where she steps out.",
       url: "https://www.uber.com/en-IN/newsroom/uber-introduces-new-features-to-elevate-safety",
     },
     {
-      text: "Hyderabad police already run a night watch for cab rides. 36,000 rides in year one.",
-      url: "https://telanganatoday.com/explainer-what-is-t-safe-and-how-to-use-it",
+      text: "Hyderabad's police already run a ride watch, T-Safe, that a rider can ask for.",
+      url: "https://womensafetywing.telangana.gov.in/women-safety-apps/t-safe/",
     },
     { text: "Riders describe the hand-built workaround in public reviews, across every app." },
   ],
   assume: [
     "10 to 15% of cab trips run at night. No platform publishes the share.",
-    "Women riders will switch the layer on when it takes under two minutes.",
+    "Women riders will switch the layer on when it is designed to take under two minutes.",
     "The hand-built plan costs Uber trips: bookings never made, rides cancelled mid search.",
   ],
   clears: [
@@ -466,7 +679,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     name: "Ananya",
-    who: "Priya's sister. The trusted contact who gets the link and holds the worry.",
+    who: "The trusted contact who gets the link and holds the worry.",
     tag: "TRUSTED CONTACT",
     tonight: "A message at 12:16 AM with a plate, a driver's name and a live map.",
     workaround: "Asks \"reached?\" every twenty minutes and keeps the chat open.",
@@ -510,7 +723,7 @@ export interface WhyNowItem {
 
 export const WHY_NOW: WhyNowItem[] = [
   {
-    title: "Uber just invested in the ride and left the booking alone.",
+    title: "The apps built for the ride. The booking still leaves her planning alone.",
     text: "Its 2026 additions, from in-app recording to ambulance assist, all work once the car is moving. The minutes before booking are still empty.",
     sourceName: "Uber newsroom",
     sourceUrl: "https://www.uber.com/en-IN/newsroom/uber-introduces-new-features-to-elevate-safety",
@@ -550,7 +763,7 @@ export interface GapRow {
 export const GAP_ROWS: GapRow[] = [
   {
     pain: "Fear at the moment of booking",
-    painNote: "4 in 10 women feel unsafe, more so after dark",
+    painNote: '4 in 10 women in Indian cities rate their city "not so safe" or "unsafe" (NARI 2025, as reported by The Hindu)',
     baseline: "Women's night trip requests. Late-night NPS.",
     kpi: "35 to 45% activation on eligible night bookings. NPS up 8 points against control.",
   },
@@ -561,8 +774,8 @@ export const GAP_ROWS: GapRow[] = [
     kpi: "50% or more of activators set up a circle. 70% or more complete the check-in.",
   },
   {
-    pain: "The cancel after the driver hears the destination",
-    painNote: "82% see cancels, 74% say it follows the destination",
+    pain: "The cancel after the driver learns the trip pays less",
+    painNote: "82% see cancels; 74% had drivers cancel after learning the payment would be digital, the destination was inconvenient, or both",
     baseline: "Night completion rate. Time to match after 10 PM. Support contacts per 1,000 trips.",
     kpi: "No drop in core booking completion. Priority match chosen on 25% or more of elevated trips.",
   },
@@ -583,7 +796,7 @@ export const GAP_ROWS: GapRow[] = [
 /* ── constraints ── */
 export const CONSTRAINTS: string[] = [
   "Never blocks a trip. The ride books either way.",
-  `Runs ${WINDOW_LABEL}. Emergency, medical and urgent trips at any hour.`,
+  `Runs ${WINDOW_LABEL}. Any hour for emergency, medical and urgent trips is planned, not built yet.`,
   "No crime data. No unsafe-area labels. No public risk map.",
   "No personal profiling. The Female rider switch is a choice, never a guess.",
   "Consent before any share. Links expire.",
@@ -632,7 +845,7 @@ export const OPTIONS: Option[] = [
     name: "A layer inside Uber",
     what: "Sequence the deepest toolkit into one pre-booking flow. Add the committed pickup.",
     scores: { fear: 3, ride: 3, speed: 2, build: 3 },
-    note: "Every tool exists. Uber runs about half of India's cab trips, so the committed pickup has supply behind it.",
+    note: "Every tool exists. A committed pickup needs supply, which the pilot would measure.",
     winner: true,
   },
 ];
@@ -681,7 +894,7 @@ export interface Insight {
 
 export const INSIGHTS: Insight[] = [
   {
-    evidence: "Every safety tool Uber ships starts once the car is moving. Riders in reviews describe the checks they run before booking.",
+    evidence: "The safety tools ride apps ship work during the ride or once she asks for help. Women I know describe the checks they run before booking.",
     sourceName: "Uber newsroom",
     sourceUrl: "https://www.uber.com/en-IN/newsroom/uber-introduces-new-features-to-elevate-safety",
     insight: "The fear peaks in the minutes before the booking, and nothing speaks to her then.",
@@ -690,7 +903,7 @@ export const INSIGHTS: Insight[] = [
     glyph: "clock",
   },
   {
-    evidence: "74% of riders say the cancel comes after the driver hears the destination.",
+    evidence: "74% had drivers cancel after learning the payment would be digital, the destination was inconvenient, or both.",
     sourceName: "LocalCircles via Business Standard",
     sourceUrl:
       "https://www.business-standard.com/india-news/app-taxi-users-back-maharashtra-style-penalty-for-driver-cancellations-126080300462_1.html",
@@ -770,7 +983,7 @@ export interface ModelInput {
 }
 
 export const REVENUE_INPUTS: ModelInput[] = [
-  { label: "App cab trips in India, per day", value: "about 1.6 million", kind: "sourced", url: "https://www.equentis.com/blog/14-cabs-31-autorickshaws-56-bike-taxis-is-rapido-set-to-outpace-ola-uber/" },
+  { label: "App cab trips in India, per day", value: "about 1.6 million, my working input", kind: "assumption" },
   { label: "Share that runs at night", value: "10 to 15%", kind: "assumption" },
   { label: "Hyderabad's share of night trips", value: "about 8%", kind: "assumption" },
   { label: "Riders who switch the layer on", value: "35 to 45%", kind: "hypothesis" },
@@ -908,10 +1121,9 @@ export const ROADMAP: Horizon[] = [
 
 /* Built for Uber first, made for every riding app. */
 export const PORTABLE = {
-  title: "Built for Uber first. Made for every riding app.",
-  text: "Nothing in SafeRide Priority is Uber-only. The brief, the safer drop, the committed pickup, the circle and the check-in sit on top of any booking flow. Uber goes first because its toolkit is deepest, so the pilot reads out fastest.",
-  path: ["Prototype", "Pilot", "MVP", "Any riding app"],
-  apps: ["Uber", "Ola", "Rapido", "inDrive", "Mana Yatri"],
+  title: "One layer, any ride app.",
+  text: "Nothing in SafeRide Priority belongs to one app. The switch, the committed pickup, the place to step out, the circle and the check-in sit on top of any booking flow, on fixed rules that read no crime data. It comes with a pilot ready to approve: four hypotheses and the stop rules written before day one.",
+  path: ["Prototype", "Pilot", "MVP", "Any ride app"],
 };
 
 /* Where each app's safety work starts today, and where SafeRide Priority starts. */
@@ -969,8 +1181,8 @@ export const GATE_3: Gate = {
     { text: "Every metric in this chapter already sits on Uber's dashboards. Stage 1 pulls the baseline." },
     { text: "The price signal exists in the design: ₹20 and about 4 minutes, shown before the rider confirms." },
     {
-      text: "Hyderabad riders already use a watched night ride. T-Safe monitored 36,000 in year one.",
-      url: "https://telanganatoday.com/explainer-what-is-t-safe-and-how-to-use-it",
+      text: "Hyderabad's police already run a ride watch, T-Safe, that a rider can ask for.",
+      url: "https://womensafetywing.telangana.gov.in/women-safety-apps/t-safe/",
     },
     { text: "The cost side is small: one squad for a quarter, on tools Uber already paid for." },
   ],
@@ -1038,12 +1250,6 @@ export interface SourceRef {
 
 export const SOURCES: SourceRef[] = [
   {
-    url: "https://www.marketsandata.com/industry-reports/india-ride-hailing-market",
-    name: "Markets and Data · Jan 2025",
-    headline: "India ride-hailing: USD 950 million in FY2024 to USD 3.8 billion by FY2032, growing 18.8% a year",
-    img: "/sources/marketsandata.jpg",
-  },
-  {
     url: "https://feminisminindia.com/2025/09/05/what-does-it-mean-to-feel-safe-nari-report-2025-on-womens-safety-in-indian-cities/",
     name: "Feminism in India · NARI 2025",
     headline: "What does it mean to feel safe? The NARI report on women's safety in Indian cities",
@@ -1072,18 +1278,6 @@ export const SOURCES: SourceRef[] = [
     name: "Telangana Today",
     headline: "Explainer: what is T-Safe and how to use it",
     img: "/news/src-tsafe.jpg",
-  },
-  {
-    url: "https://www.equentis.com/blog/14-cabs-31-autorickshaws-56-bike-taxis-is-rapido-set-to-outpace-ola-uber/",
-    name: "Equentis Research · Aug 2025",
-    headline: "14% cabs, 31% autos, 56% bike taxis: is Rapido set to outpace Ola and Uber?",
-    img: "/sources/equentis.jpg",
-  },
-  {
-    url: "https://ascendants.in/business-stories/rapido-overtakes-uber-ola-india-ride-hailing-market/",
-    name: "Ascendants",
-    headline: "Rapido overtakes Uber and Ola in India's ride-hailing market",
-    img: "/sources/ascendants.jpg",
   },
   {
     url: "https://www.uber.com/en-IN/newsroom/empowering-women-transforming-economies-the-impact-of-ride-hailing-in-india",

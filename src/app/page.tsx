@@ -1,7 +1,8 @@
 import Nav, { ChapterDock } from "@/components/Nav";
 import Hero from "@/components/Hero";
 import ScrollCompanion from "@/components/ScrollCompanion";
-import { Ticker, Stats, Problem, DecisionEngine, ResponsibleAI, Architecture } from "@/components/Sections";
+import { Ticker, DecisionEngine, ResponsibleAI, Architecture } from "@/components/Sections";
+import SecondJob from "@/components/SecondJob";
 import Evidence, { ConceptOnePage } from "@/components/Evidence";
 import Industry from "@/components/Industry";
 import Comparison from "@/components/Comparison";
@@ -11,7 +12,7 @@ import Prototype from "@/components/prototype/Prototype";
 import Footer from "@/components/Footer";
 import CaseMap from "@/components/case/CaseMap";
 import { Chapter, Container, GateCard, SectionHeader } from "@/components/case/primitives";
-import { WhoDecides, Personas, Jobs, WhyNow, GapToMetric, Constraints } from "@/components/case/Gate1";
+import { WhoDecides, Personas, PersonWaiting, Jobs, WhyNow, GapToMetric, Constraints } from "@/components/case/Gate1";
 import { OptionsWeighed, Doblin, NotList, HowWeGotHere } from "@/components/case/Gate2";
 import { NoPilotNote, MetricTree, RevenueModel, ValueLogic, BusinessModelCanvas, PilotPlan, Squad } from "@/components/case/Gate3";
 import { Roadmap, TheAsk, Impact, CaseInSixty, AboutThisCase } from "@/components/case/Gate4";
@@ -38,14 +39,12 @@ export default function Home() {
             <Ticker />
           </div>
         </div>
+        {/* the night itself, before the case: why this exists */}
+        <SecondJob />
         <CaseMap />
 
-        {/* 1. Introduction: the problem, the thesis, what the case covers */}
+        {/* 1. Introduction: what it is, how it works, and who the case is for */}
         <Chapter id="intro">
-          <Problem />
-          <div className="mt-10 sm:mt-16">
-            <Stats />
-          </div>
           <ConceptOnePage />
           <div className="mt-10 sm:mt-16">
             <WhoDecides />
@@ -56,6 +55,7 @@ export default function Home() {
         <Chapter id="context">
           <TheBrain />
           <Personas />
+          <PersonWaiting />
           <Industry />
           <Constraints />
         </Chapter>
@@ -106,7 +106,7 @@ export default function Home() {
           <Container id="features" className="pt-10 sm:pt-16">
             <SectionHeader
               eyebrow="THE FEATURE SET"
-              title="Five features, one flow built on consent."
+              title="Six features, one flow built on consent."
               lede="P0 ships in the pilot. P1 follows once the pilot holds."
               titleClassName="md:whitespace-nowrap"
             />

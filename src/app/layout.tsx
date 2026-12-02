@@ -11,17 +11,16 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://saferidepriorityuber.vercel.app"),
   title: {
-    default: "SafeRide Priority: a women's safety layer for late-night Uber rides in India",
+    default: "SafeRide Priority: planning the late-night ride, from pickup to her door",
     template: "%s · SafeRide Priority",
   },
   description:
-    "A product management case study: women's safety and cab reliability for late-night rides in Hyderabad. Real evidence, four chapters (problem, solution, business model, ask), an 8-screen interactive prototype, and a pilot plan with labelled assumptions. An independent concept with no affiliation to Uber.",
+    "A product management case study and pilot concept for women booking a cab home late at night in Hyderabad. Real sources, a working prototype with simulated data, and a pilot plan with labelled assumptions. An independent concept, not affiliated with any ride company.",
   authors: [{ name: "Deekshitha Sreerala", url: "https://www.linkedin.com/in/deekshitha-sreerala/" }],
   creator: "Deekshitha Sreerala",
   keywords: [
     "women safety ride hailing India",
     "late night cab safety Hyderabad",
-    "Uber safety feature concept",
     "product manager case study",
     "business case for a feature",
     "committed pickup driver cancellation",
@@ -32,9 +31,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "SafeRide Priority: the late-night ride, planned safer.",
+    title: "SafeRide Priority: planning the late-night ride, from pickup to her door",
     description:
-      "Every night, she builds her own safety plan. A PM case study with real evidence, a business model with labelled assumptions, and an 8-screen interactive prototype.",
+      "A product management case study and pilot concept for women booking a cab home late at night in Hyderabad. Real sources, a working prototype with simulated data, and a pilot plan with labelled assumptions. An independent concept, not affiliated with any ride company.",
     type: "website",
     url: "/",
     siteName: "SafeRide Priority",
@@ -42,8 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SafeRide Priority: the late-night ride, planned safer.",
-    description: "A women's safety and reliability layer for late-night cab rides in Hyderabad. Case study and interactive prototype.",
+    title: "SafeRide Priority: planning the late-night ride, from pickup to her door",
+    description:
+      "A product management case study and pilot concept for women booking a cab home late at night in Hyderabad. Real sources, a working prototype with simulated data, and a pilot plan with labelled assumptions. An independent concept, not affiliated with any ride company.",
   },
   robots: { index: true, follow: true },
 };

@@ -97,7 +97,7 @@ const FLOW_META = [
   { tag: "BOOKING", tagColor: "#A6A6A6", desc: "Sample Hyderabad pickup, drop and time, plus the opt-in SafeRide Priority toggle." },
   { tag: "GUIDANCE", tagColor: "#F6BC2F", desc: "A clear category chip, 2 to 4 plain reasons, a confidence meter and a Why am I seeing this panel." },
   { tag: "ANCHORS", tagColor: "#06C167", desc: "1 to 3 staffed drop points within 300 m, each with a clear reason." },
-  { tag: "MATCH", tagColor: "#8FB0FF", desc: "Standard vs vetted driver, with the +4 min and +₹20 trade off shown up front." },
+  { tag: "MATCH", tagColor: "#8FB0FF", desc: "Standard vs vetted driver, with the +4 min trade off shown up front." },
   { tag: "CONSENT", tagColor: "#06C167", desc: "Contacts, one sharing policy, explicit consent, expiring link preview." },
   { tag: "ON TRIP", tagColor: "#E5484D", desc: "Driver card, trip PIN and live status. SOS and the full toolkit stay one tap away." },
   { tag: "CLOSE LOOP", tagColor: "#06C167", desc: "A gentle Did you reach safely check. Tiered, neutral, never an automatic emergency alert." },
@@ -109,8 +109,8 @@ export default function FlowCards() {
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-4 px-5">
         <div>
           <div className="mb-2.5 text-xs font-bold tracking-[1.6px] text-[#A6A6A6]">THE FLOW</div>
-          <h2 className="m-0 text-[clamp(28px,3.6vw,44px)] font-extrabold leading-[1.08] tracking-[-1.3px] md:whitespace-nowrap">
-            Seven steps, under two minutes.
+          <h2 className="m-0 text-[clamp(28px,3.6vw,44px)] font-extrabold leading-[1.08] tracking-[-1.3px] max-w-[820px] [text-wrap:balance]">
+            Seven steps, designed to take under two minutes. The pilot would time them.
           </h2>
         </div>
         <div className="hidden items-center gap-2 pb-1.5 text-[13px] text-[#A6A6A6] sm:flex">

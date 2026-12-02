@@ -3,14 +3,15 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Reveal } from "./ui";
-import { Glyph } from "./case/primitives";
+import { Glyph, Src, StatusTag } from "./case/primitives";
+import { CONCEPT, PILOT_APP_URL } from "@/content/case";
 import { Carousel } from "./case/Motion";
 
 /* ─────────────────────────── The evidence wall ───────────────────────────
    Real news reports captured from the public web, real app store reviews,
    and viral rider posts the press picked up. The reader who skips the long
    copy still gets the whole problem from this wall. The problem statement
-   and the why / what / how objectives close the section. */
+   closes the section. */
 
 type Article = {
   img: string;
@@ -60,7 +61,7 @@ const RELIABILITY: Article[] = [
     date: "Aug 2026",
     headline: "76% of app taxi users back penalties for driver cancellations",
     take:
-      "In LocalCircles surveys, 82% of users say drivers cancel on them, and 74% say the cancel comes after the driver hears the destination. Maharashtra now fines the cancel. Nothing yet promises the ride.",
+      "In LocalCircles surveys, 82% of users say drivers cancel on them, and 74% had drivers cancel after learning the payment would be digital, the destination was inconvenient, or both. Maharashtra now fines the cancel. Nothing yet promises the ride.",
     url: "https://www.business-standard.com/india-news/app-taxi-users-back-maharashtra-style-penalty-for-driver-cancellations-126080300462_1.html",
   },
   {
@@ -353,123 +354,112 @@ function AppReviews() {
   );
 }
 
-/* ───────────── Problem statement, objectives, difference ───────────── */
+/* ───────────── The concept on one page: what, how, and the ask ───────────── */
 
-const OBJECTIVES: { label: string; title: string; text: string; icon: React.ReactNode }[] = [
-  {
-    label: "WHY",
-    title: "Why I am building it",
-    text:
-      "The fear is measurable and the headlines have not stopped in twelve years. On top of it, 82% of app taxi users say drivers cancel on them, and nights make it worse. When riders cannot trust the ride to come, they stop riding, and the night market shrinks with them.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-        <path d="M12 8v5M12 16.5v.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    label: "WHAT",
-    title: "What I am building",
-    text:
-      "A planning layer inside the booking flow. Before pickup it reviews the ride plan, suggests safer drop points, matches an audited driver who has already committed to your trip, alerts a trusted circle and checks that you reached. One toggle covers the fear and the no-show.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M9 12l2 2 4-4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    label: "HOW",
-    title: "How I will do it",
-    text:
-      "Deterministic rules on audited signals, and clear consent before anything is shared. One tap says why you ride, and the reason sets the queue: hospital runs and emergencies go first, at any hour of the day. Seven steps, under two minutes, piloted in Hyderabad.",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="18.5" cy="12" r="2" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    ),
-  },
-];
-
-const DIFFERENT: { k: string; glyph: "shield" | "clock" | "car" | "hand"; text: string }[] = [
-  { k: "Nothing replaced", glyph: "shield", text: "Every safety tool the app ships today stays exactly where it is. SafeRide Priority arms them before pickup, so the rider never has to remember them mid ride." },
-  { k: "Earlier by design", glyph: "clock", text: "Today's tools respond once something already feels wrong. SafeRide Priority works earlier and lowers the chance that moment arrives at all." },
-  { k: "A committed pickup", glyph: "car", text: "The driver accepts your trip before you see the match, cannot drop it for a ride on another app, and if anything changes you are rematched first in line." },
-  { k: "Her call, always", glyph: "hand", text: "One tap says why you ride: a late shift, a hospital run, a night the ride simply has to come. Emergency, medical and urgent trips switch it on at any hour, and every share, match and anchor is her explicit choice." },
-];
-
-/* The concept on one page: why, what, how, and how it differs from what
-   ships today. Rendered in chapter 2, where the solution starts. */
+/* Chapter 1 opens here: the USP, six value cards with honest status tags,
+   the card for the ride app, five taps, and the way into the pilot app. */
 export function ConceptOnePage() {
   return (
     <div className="mt-10 sm:mt-16">
-      <div className="mb-2.5 text-xs font-bold tracking-[1.6px] text-ink-faint">THE CONCEPT ON ONE PAGE</div>
-      <h2 className="m-0 mb-3 max-w-[760px] text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.08] tracking-[-1.1px]">
-        A decision layer that runs
-        <br />
-        before the booking.
+      <div className="mb-2.5 text-xs font-bold tracking-[1.6px] text-ink-faint">{CONCEPT.eyebrow}</div>
+      <h2 className="m-0 mb-3 max-w-[760px] text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.08] tracking-[-1.1px] [text-wrap:balance]">
+        {CONCEPT.title}
       </h2>
-      <p className="mb-8 max-w-[640px] text-base leading-[1.65] text-ink-soft [text-wrap:pretty]">
-        The SOS button and every tool Uber ships today stay exactly where they are. SafeRide Priority
-        Priority sits in front of them: one toggle at booking that plans the trip, commits the
-        driver, tells the right people, and closes the loop when you arrive.
-      </p>
+      <p className="m-0 max-w-[640px] text-base leading-[1.65] text-ink-soft [text-wrap:pretty]">{CONCEPT.sub}</p>
+      <p className="m-0 mb-8 mt-3 max-w-[640px] text-[12px] leading-[1.5] text-ink-faint">{CONCEPT.status}</p>
 
-      {/* Why, what, how */}
-      <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))]">
-        {OBJECTIVES.map((o, i) => (
-          <div key={o.label} className="sticky sm:static" style={{ top: 64 + i * 8, zIndex: i + 1 }}>
-            <Reveal delay={i * 0.08} className="h-full">
+      {/* What: six value cards. On phones they deck up on scroll */}
+      <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))] lg:grid-cols-3">
+        {CONCEPT.cards.map((c, i) => (
+          <div key={c.headline} className="sticky sm:static" style={{ top: 64 + i * 8, zIndex: i + 1 }}>
+            <Reveal delay={(i % 3) * 0.08} className="h-full">
               <div className="flex h-full flex-col rounded-2xl border border-line bg-mist p-6">
-                <div className="flex items-center gap-2.5 text-brand">
-                  {o.icon}
-                  <span className="text-[11px] font-bold tracking-[1.8px]">{o.label}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-brand">
+                    <Glyph name={c.glyph} />
+                  </span>
+                  {c.tags.map((t) => (
+                    <StatusTag key={t} kind={t} />
+                  ))}
                 </div>
-                <div className="mt-3 text-[17px] font-extrabold tracking-[-0.3px]">{o.title}</div>
-                <p className="m-0 mt-2 text-[13.5px] leading-[1.6] text-ink-soft">{o.text}</p>
+                <h3 className="m-0 mt-3 text-[17px] font-extrabold leading-[1.3] tracking-[-0.3px]">{c.headline}</h3>
+                <p className="m-0 mt-2 text-[13.5px] leading-[1.6] text-ink-soft">{c.line}</p>
+                {c.soon && <p className="m-0 mt-2 text-[13.5px] leading-[1.6] text-caution-dark">{c.soon}</p>}
               </div>
             </Reveal>
           </div>
         ))}
       </div>
 
-      {/* How this is different from what already exists */}
+      {/* the card for the ride app and the city */}
+      <Reveal className="mt-3.5">
+        <div className="rounded-2xl bg-black p-6 text-white">
+          <StatusTag kind="buyer" />
+          <h3 className="m-0 mt-3 text-[20px] font-extrabold leading-[1.25] tracking-[-0.4px]">{CONCEPT.buyer.headline}</h3>
+          <p className="m-0 mt-2 max-w-[760px] text-[14px] leading-[1.6] text-[#C9C9C9]">{CONCEPT.buyer.line}</p>
+          <a href="#conclusion" className="mt-3 inline-block text-[13.5px] font-bold text-[#8FB0FF] hover:underline">
+            {CONCEPT.buyer.link}
+          </a>
+          <div className="mt-3">
+            <Src k="ncw" dark />
+          </div>
+        </div>
+      </Reveal>
+
+      {/* How: five taps */}
       <Reveal className="mt-5">
         <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-          <div className="text-[11px] font-bold tracking-[1.8px] text-ink-faint">
-            HOW THIS IS DIFFERENT FROM TODAY&apos;S SAFETY FEATURES
-          </div>
-          <h3 className="m-0 mt-2 text-[clamp(19px,2.2vw,26px)] font-extrabold leading-[1.15] tracking-[-0.6px]">
-            The safety work moves to before the pickup.
-          </h3>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2 sm:gap-10">
-            {[DIFFERENT.slice(0, 2), DIFFERENT.slice(2, 4)].map((col, ci) => (
-              <ol key={ci} className="m-0 flex list-none flex-col gap-6 p-0">
-                {col.map((d, i) => {
-                  const n = ci * 2 + i + 1;
-                  const last = i === col.length - 1;
-                  return (
-                    <li key={d.k} className="relative flex gap-4">
-                      {!last && <span className="absolute bottom-[-18px] left-[17px] top-10 border-l-2 border-dashed border-[#C7D9FB]" aria-hidden="true" />}
-                      <span className="relative z-[1] mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand text-white shadow-[0_0_0_5px_rgba(37,99,235,.12)]">
-                        <Glyph name={d.glyph} />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-[14px] font-extrabold tracking-[-0.2px]">{d.k}</span>
-                          <span className="text-[10px] font-bold text-ink-faint">{n} OF 4</span>
-                        </div>
-                        <p className="m-0 mt-1 text-[13px] leading-[1.6] text-ink-soft">{d.text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            ))}
-          </div>
+          <h3 className="m-0 text-[clamp(19px,2.2vw,26px)] font-extrabold leading-[1.15] tracking-[-0.6px]">{CONCEPT.howTitle}</h3>
+          <ol className="m-0 mt-5 grid list-none gap-6 p-0 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3 sm:gap-x-10">
+            {CONCEPT.steps.map((st, i) => {
+              const last = i === CONCEPT.steps.length - 1;
+              const colEnd = i === 2;
+              return (
+                <li key={st.title} className="relative flex gap-4">
+                  {!last && (
+                    <span
+                      className={`absolute bottom-[-18px] left-[17px] top-10 border-l-2 border-dashed border-[#C7D9FB] ${colEnd ? "sm:hidden" : ""}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-[1] mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand text-[14px] font-extrabold text-white shadow-[0_0_0_5px_rgba(37,99,235,.12)]" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <p className="m-0 min-w-0 text-[13.5px] leading-[1.6] text-ink-soft">
+                    <strong className="font-extrabold text-ink">{st.title}</strong> {st.text}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="m-0 mt-6 text-[13px] leading-[1.55] text-ink-faint">
+            {CONCEPT.howNote}{" "}
+            <a href="#flow" className="font-bold text-brand hover:underline">
+              {CONCEPT.howLink}
+            </a>
+          </p>
+        </div>
+      </Reveal>
+
+      {/* the closing line and the way in */}
+      <Reveal className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <p className="m-0 max-w-[620px] text-[16px] font-semibold leading-[1.5] text-ink">{CONCEPT.closing}</p>
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <a
+            href={PILOT_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Try the pilot app, opens in a new tab"
+            className="inline-flex items-center justify-center gap-[9px] whitespace-nowrap rounded-xl bg-black px-5 py-2.5 text-[14px] font-bold text-white transition-all duration-200 hover:bg-brand hover:shadow-[0_10px_30px_rgba(37,99,235,.4)] max-sm:w-full"
+          >
+            {CONCEPT.cta}
+          </a>
+          <a
+            href="#prototype-demo"
+            className="whitespace-nowrap border-b border-black pb-0.5 text-[14px] font-semibold transition-colors hover:border-brand hover:text-brand"
+          >
+            {CONCEPT.secondary}
+          </a>
         </div>
       </Reveal>
     </div>
@@ -553,7 +543,7 @@ export default function Evidence() {
         </h3>
         <p className="mb-6 max-w-[660px] text-[14.5px] leading-[1.6] text-ink-soft [text-wrap:pretty]">
           Fear is only half of the night. The other half is a cab that cancels when the driver
-          hears the destination, an hour of searching while surge climbs, or a trip dropped in
+          learns the trip pays less, an hour of searching while surge climbs, or a trip dropped in
           the middle of the road. SafeRide Priority is built for both halves: it plans the safety
           and it commits the driver.
         </p>
@@ -590,7 +580,7 @@ export default function Evidence() {
               <p className="m-0 max-w-[900px] text-[clamp(17px,2.1vw,24px)] font-bold leading-[1.45] tracking-[-0.3px]">
                 Between 8 PM and 5 AM, booking a cab in India is <Hi>two problems in one</Hi>. The first is <Hi>fear</Hi>: a
                 woman <Hi>runs her own safety protocol</Hi>, checks the plate, shares her location and stays on the phone
-                until her door closes. The second is the ride itself: <Hi>drivers cancel when they hear the destination</Hi>,
+                until her door closes. The second is the ride itself: <Hi>drivers cancel when they learn the trip pays less</Hi>,
                 nobody accepts the night booking, and some trips end in the middle of the road. The tools the apps offer are
                 real, but they <Hi>wake up after the car starts moving</Hi>, and none of them <Hi>promise the car will come
                 at all</Hi>.

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CHAPTER_ICONS } from "./chapterIcons";
 import { Reveal } from "../ui";
-import { chapterById, LENSES, LENS_STATE, sourceByUrl, type Gate, type LensRead } from "@/content/case";
+import { chapterById, LENSES, LENS_STATE, SOURCE_LINES, sourceByUrl, type Gate, type LensRead, type SourceKey } from "@/content/case";
 
 /* SourceSnippet: a research source shown as something you can see, with a
    screenshot of the page, the publication and the headline. The whole card
@@ -46,6 +46,72 @@ export function SourceSnippet({
         {!compact && <span className={`mt-1 block text-[12px] font-semibold leading-[1.4] ${dark ? "text-white" : "text-ink"}`}>{s.headline}</span>}
       </span>
     </a>
+  );
+}
+
+/* SourceLine: the small source line under a figure. One line of text that
+   opens the source in a new tab, with an arrow after it. */
+export function SourceLine({
+  label,
+  url,
+  dark = false,
+  colorClass,
+  className = "",
+}: {
+  label: string;
+  url: string;
+  dark?: boolean;
+  /** overrides the text colour, for grounds that are neither white nor black */
+  colorClass?: string;
+  className?: string;
+}) {
+  const color = colorClass ?? (dark ? "text-[#A6A6A6]" : "text-ink-faint");
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label}, opens in a new tab`}
+      className={`inline text-[11.5px] leading-[1.45] underline-offset-2 hover:underline ${color} ${className}`}
+    >
+      {label} <span aria-hidden="true">→</span>
+    </a>
+  );
+}
+
+/* A SourceLine for one of the named sources in case.ts, with an optional
+   shorter label where the copy calls for one. */
+export function Src({
+  k,
+  label,
+  dark = false,
+  colorClass,
+  className = "",
+}: {
+  k: SourceKey;
+  label?: string;
+  dark?: boolean;
+  colorClass?: string;
+  className?: string;
+}) {
+  const s = SOURCE_LINES[k];
+  return <SourceLine label={label ?? s.label} url={s.url} dark={dark} colorClass={colorClass} className={className} />;
+}
+
+/* StatusTag: what is built, what is coming, and who the layer is for. */
+export type StatusKind = "prototype" | "soon" | "buyer";
+const STATUS: Record<StatusKind, { label: string; cls: string }> = {
+  prototype: { label: "IN THE PROTOTYPE", cls: "bg-[#EAF6EF] text-safe-dark" },
+  soon: { label: "COMING SOON", cls: "bg-[#FFF1D6] text-caution-dark" },
+  buyer: { label: "FOR RIDE APPS AND POLICE RIDE WATCHES", cls: "bg-white/10 text-[#8FB0FF]" },
+};
+
+export function StatusTag({ kind, className = "" }: { kind: StatusKind; className?: string }) {
+  const s = STATUS[kind];
+  return (
+    <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[1px] ${s.cls} ${className}`}>
+      {s.label}
+    </span>
   );
 }
 
@@ -188,15 +254,18 @@ export function SectionHeader({
   size = "h2",
   className = "",
   titleClassName = "",
+  titleId,
   glyph,
 }: {
   eyebrow: string;
   title: ReactNode;
   lede?: ReactNode;
   dark?: boolean;
-  size?: "h2" | "h3";
+  /** "display" is the large h2 used once, for the section right after the hero */
+  size?: "h2" | "h3" | "display";
   className?: string;
   titleClassName?: string;
+  titleId?: string;
   glyph?: GlyphName;
 }) {
   const eyebrowCls = `mb-2.5 flex items-center gap-2 text-xs font-bold tracking-[1.6px] ${dark ? "text-[#A6A6A6]" : "text-ink-faint"}`;
@@ -211,21 +280,30 @@ export function SectionHeader({
         )}
         {eyebrow}
       </div>
-      {size === "h2" ? (
+      {size === "display" ? (
         <h2
+          id={titleId}
+          className={`m-0 mb-4 text-[clamp(30px,4vw,52px)] font-extrabold leading-[1.06] tracking-[-1.5px] ${titleClassName}`}
+        >
+          {title}
+        </h2>
+      ) : size === "h2" ? (
+        <h2
+          id={titleId}
           className={`m-0 ${lede ? "mb-3" : "mb-[34px]"} max-w-[760px] text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.08] tracking-[-1.1px] ${titleClassName}`}
         >
           {title}
         </h2>
       ) : (
         <h3
+          id={titleId}
           className={`m-0 mb-2 text-[clamp(20px,2.3vw,28px)] font-extrabold leading-[1.12] tracking-[-0.7px] ${titleClassName}`}
         >
           {title}
         </h3>
       )}
       {lede &&
-        (size === "h2" ? (
+        (size !== "h3" ? (
           <p className={`mb-8 max-w-[640px] text-base leading-[1.65] [text-wrap:pretty] ${ledeCls}`}>{lede}</p>
         ) : (
           <p className={`mb-6 max-w-[660px] text-[14.5px] leading-[1.6] [text-wrap:pretty] ${ledeCls}`}>{lede}</p>

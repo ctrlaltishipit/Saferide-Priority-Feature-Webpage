@@ -1,5 +1,5 @@
 import { Reveal } from "../ui";
-import { SectionHeader, SourceSnippet, Tag } from "./primitives";
+import { SectionHeader, SourceSnippet, Src, StatusTag, Tag } from "./primitives";
 import { Carousel } from "./Motion";
 import {
   CONSTRAINTS,
@@ -7,6 +7,7 @@ import {
   GAP_ROWS,
   JOBS,
   PERSONAS,
+  PERSON_WAITING,
   STAKEHOLDERS,
   WHY_NOW,
   WHY_UBER_FIRST,
@@ -112,6 +113,41 @@ export function Personas() {
       </div>
       <div className="mt-3 text-xs text-[#A6A6A6]">Composite personas from the reports and reviews in this chapter. Names are fictional.</div>
     </div>
+  );
+}
+
+/* The person waiting: the trusted contact, the second person in every late
+   ride. Body on the left, the two proof lines and the prototype on the right. */
+export function PersonWaiting() {
+  const w = PERSON_WAITING;
+  return (
+    <section aria-labelledby="person-waiting-title" className="mt-10 sm:mt-16">
+      <SectionHeader eyebrow={w.eyebrow} glyph="people" size="h3" titleId="person-waiting-title" title={w.title} />
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
+        <Reveal>
+          <p className="m-0 max-w-[620px] text-[15px] leading-[1.65] text-ink-soft [text-wrap:pretty]">{w.body}</p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className="rounded-2xl border border-line bg-white p-6">
+            <p className="m-0 text-[13.5px] leading-[1.55] text-ink-soft">
+              <span className="mr-1.5 text-[28px] font-extrabold leading-none tracking-[-1px] text-ink">{w.proof1Big}</span>
+              {w.proof1}
+            </p>
+            <div className="mt-1.5">
+              <Src k="yougov" />
+            </div>
+            <p className="m-0 mt-5 border-t border-line pt-5 text-[13.5px] leading-[1.55] text-ink-soft">{w.proof2}</p>
+            <div className="mt-1.5">
+              <Src k="ncw" />
+            </div>
+            <div className="mt-5 rounded-xl bg-mist p-4">
+              <StatusTag kind="prototype" />
+              <p className="m-0 mt-2 text-[13.5px] leading-[1.55] text-ink">{w.prototype}</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 

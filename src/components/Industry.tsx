@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./ui";
-import { SourceSnippet } from "./case/primitives";
-import { sourceByUrl } from "@/content/case";
+import { SourceLine, SourceSnippet, Src } from "./case/primitives";
+import { SOURCE_LINES, WHY_RIDE_APP, sourceByUrl } from "@/content/case";
 import { TiltCard } from "./case/Motion";
 import { COVERAGE, PHASES, PORTABLE } from "@/content/case";
 
@@ -19,74 +19,73 @@ const MARKET: {
   textCls: string;
   hintCls: string;
   pillCls: string;
+  /** the publisher and date */
   sourceName: string;
+  /** the source line shown under the figure */
   sourceNote: string;
   sourceUrl: string;
 }[] = [
   {
-    big: "$3.8B",
-    text: "where India's ride-hailing market is headed by FY2032, from about $950 million in FY2024, growing near 19% a year.",
+    big: "46%",
+    text: "of Indian working women named safety at work or on the way to and from work a top concern.",
     cls: "bg-mist",
     textCls: "text-ink-soft",
-    hintCls: "text-[#9AA0A6]",
+    hintCls: "text-ink-faint",
     pillCls: "bg-black text-white",
-    sourceName: "Markets and Data · India ride-hailing, Jan 2025",
-    sourceNote: "Markets and Data projects USD 950.66 million in FY2024 rising to USD 3,766.79 million in FY2032, a CAGR of 18.78%.",
-    sourceUrl: "https://www.marketsandata.com/industry-reports/india-ride-hailing-market",
-  },
-  {
-    big: "1.6M",
-    text: "app cab trips every day across Uber, Ola and Rapido. Uber leads cabs with about half of them.",
-    cls: "bg-mist",
-    textCls: "text-ink-soft",
-    hintCls: "text-[#9AA0A6]",
-    pillCls: "bg-black text-white",
-    sourceName: "Equentis Research · Aug 2025 cab volumes",
-    sourceNote:
-      "Daily four-wheeler trips in Aug 2025: Uber about 840,000, Ola about 460,000, Rapido about 320,000. Uber holds roughly 50% of the cab segment.",
-    sourceUrl:
-      "https://www.equentis.com/blog/14-cabs-31-autorickshaws-56-bike-taxis-is-rapido-set-to-outpace-ola-uber/",
-  },
-  {
-    big: "No. 1",
-    text: "Rapido became India's largest ride-hailing app in 2025, on the back of bikes and autos.",
-    cls: "bg-mist",
-    textCls: "text-ink-soft",
-    hintCls: "text-[#9AA0A6]",
-    pillCls: "bg-black text-white",
-    sourceName: "Ascendants · Rapido overtakes Uber and Ola",
-    sourceNote:
-      "Rapido passed Uber in July 2025 to lead overall ride volumes, with about 50 million monthly active users then and roughly 74 million by early 2026. Uber's CEO now names Rapido as its biggest Indian rival.",
-    sourceUrl: "https://ascendants.in/business-stories/rapido-overtakes-uber-ola-india-ride-hailing-market/",
+    sourceName: "Deloitte, 25 Apr 2024",
+    sourceNote: SOURCE_LINES.deloitte.label,
+    sourceUrl: SOURCE_LINES.deloitte.url,
   },
   {
     big: "75%",
-    text: "of Indian women who commute by ride-hailing say safety is a primary reason they choose it.",
+    text: "of women who ride-hail to work say it is safer than their other options. 72% of men said the same.",
+    cls: "bg-mist",
+    textCls: "text-ink-soft",
+    hintCls: "text-ink-faint",
+    pillCls: "bg-black text-white",
+    sourceName: "Oxford Economics, Dec 2023",
+    sourceNote: SOURCE_LINES.oxford.label,
+    sourceUrl: SOURCE_LINES.oxford.url,
+  },
+  {
+    big: "2 in 100",
+    text: "drivers on one major ride app in India are women, so a women-driver option can't cover 1 AM.",
+    cls: "bg-mist",
+    textCls: "text-ink-soft",
+    hintCls: "text-ink-faint",
+    pillCls: "bg-black text-white",
+    sourceName: "Business Standard, 27 Nov 2024",
+    sourceNote: SOURCE_LINES.bsDrivers.label,
+    sourceUrl: SOURCE_LINES.bsDrivers.url,
+  },
+  {
+    big: "Rs 17,500",
+    text: "a year: what women students at Delhi University would pay for a safer route to college, 75% more than men.",
     cls: "bg-black text-white",
     textCls: "text-[#A6A6A6]",
-    hintCls: "text-[#8f8f8f]",
+    hintCls: "text-[#A6A6A6]",
     pillCls: "bg-white text-black",
-    sourceName: "Oxford Economics with Uber · 2023, five metros",
-    sourceNote:
-      "A December 2023 study across five Indian metros found 75% of women who used ride-hailing to commute cited safety as a primary reason. Safety is the product for this rider.",
-    sourceUrl:
-      "https://www.uber.com/en-IN/newsroom/empowering-women-transforming-economies-the-impact-of-ride-hailing-in-india",
+    sourceName: "World Bank, July 2021",
+    sourceNote: SOURCE_LINES.worldbank.label,
+    sourceUrl: SOURCE_LINES.worldbank.url,
   },
 ];
 
-/* One market number with its source shown, the same way the proof cards do
-   it: a screenshot of the page that opens the original on tap. No flip. */
+/* One market number with its source line under it. Where a snippet image
+   exists the screenshot card shows too; otherwise the line alone. */
 function StatCard({ s, delay }: { s: (typeof MARKET)[number]; delay: number }) {
   const dark = s.cls.includes("text-white");
   return (
     <Reveal delay={delay} className="h-full">
       <div className={`flex h-full flex-col rounded-2xl p-6 ${s.cls}`}>
-        <div className="whitespace-nowrap text-[clamp(30px,3.4vw,40px)] font-extrabold tracking-[-1.5px]">{s.big}</div>
-        <div className={`mt-1.5 text-[13.5px] leading-[1.5] ${s.textCls}`}>{s.text}</div>
+        <p className="m-0">
+          <span className="block whitespace-nowrap text-[clamp(30px,3.4vw,40px)] font-extrabold tracking-[-1.5px]">{s.big}</span>{" "}
+          <span className={`mt-1.5 block text-[13.5px] leading-[1.5] ${s.textCls}`}>{s.text}</span>
+        </p>
         <div className="mt-auto pt-4">
-          <div className={`mb-1.5 text-[10.5px] font-bold tracking-[1.4px] ${s.hintCls}`}>SOURCE</div>
-          <SourceSnippet url={s.sourceUrl} compact dark={dark} />
-          <div className={`mt-2 text-[11.5px] leading-[1.45] ${s.hintCls}`}>{s.sourceNote}</div>
+          <div className={`mb-1 text-[10.5px] font-bold tracking-[1.4px] ${s.hintCls}`}>SOURCE</div>
+          {sourceByUrl(s.sourceUrl) && <SourceSnippet url={s.sourceUrl} compact dark={dark} className="mb-2" />}
+          <SourceLine label={s.sourceNote} url={s.sourceUrl} dark={dark} />
         </div>
       </div>
     </Reveal>
@@ -96,15 +95,14 @@ function StatCard({ s, delay }: { s: (typeof MARKET)[number]; delay: number }) {
 /* TAM / SAM / SOM as three rings. Hover or tap a ring, or its card below,
    and it grows with its number, its tag and its source beside it. The rings
    pop in the first time they scroll into view. */
-const RINGS: { tag: string; title: string; big: string; sub: string; text: string; kind: "SOURCED" | "ASSUMPTION"; srcUrl?: string }[] = [
+const RINGS: { tag: string; title: string; big: string; sub: string; text: string; kind: "SOURCED" | "ASSUMPTION"; srcUrl?: string; note?: string }[] = [
   {
     tag: "TAM",
-    title: "India ride-hailing",
-    big: "$3.8B",
-    sub: "by FY2032, from about $950 million in FY2024",
-    text: "The whole market. Growing near 19% a year, with around 1.6 million app cab trips every day across the big three.",
-    kind: "SOURCED",
-    srcUrl: MARKET[0].sourceUrl,
+    title: "India's app cab trips",
+    big: "1.6M a day",
+    sub: "my working input, not a sourced figure",
+    text: "The whole market. No source at my bar publishes daily app cab trips for India, so this is the input the money model uses, labelled as an estimate.",
+    kind: "ASSUMPTION",
   },
   {
     tag: "SAM",
@@ -113,15 +111,15 @@ const RINGS: { tag: string; title: string; big: string; sub: string; text: strin
     sub: "rides a night, 8 PM to 5 AM",
     text: "My estimate: 10 to 15% of daily cab trips run at night. No platform publishes the night share, so this number is an assumption and says so.",
     kind: "ASSUMPTION",
+    note: "No public source publishes the night share. Stage 1 of the pilot replaces this assumption with Uber's own number.",
   },
   {
     tag: "SOM",
     title: "Hyderabad after dark",
-    big: "36,000",
-    sub: "rides watched by T-Safe in its first year",
-    text: "The first bite: one city of 11.3 million people, a top 3 Uber city. Demand for watched night travel is already proven here.",
-    kind: "SOURCED",
-    srcUrl: "https://telanganatoday.com/explainer-what-is-t-safe-and-how-to-use-it",
+    big: "13,000 to 19,000",
+    sub: "night trips a night, my estimate",
+    text: "The first bite: 1.6M × 10 to 15% × 8%, the same math as the money model. Hyderabad's police already run a ride watch, T-Safe.",
+    kind: "ASSUMPTION",
   },
 ];
 
@@ -225,8 +223,8 @@ function MarketRings() {
                     <span className={`rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-[1px] ${ring.kind === "SOURCED" ? "bg-[#E3EDFE] text-brand" : "bg-[#FFF1D6] text-[#8A5A00]"}`}>{ring.kind}</span>
                   </div>
                   <p className="m-0 mt-1.5 text-[13px] leading-[1.55] text-ink-soft">{ring.text}</p>
-                  <div className="mt-3">
-                    {ring.srcUrl && src ? (
+                  {ring.srcUrl && src ? (
+                    <div className="mt-3">
                       <a
                         href={ring.srcUrl}
                         target="_blank"
@@ -238,12 +236,12 @@ function MarketRings() {
                         <span className="min-w-0 flex-1 truncate text-[12px] font-bold">{src.name}</span>
                         <span className="flex-none text-[13px] font-bold text-brand">→</span>
                       </a>
-                    ) : (
-                      <p className="m-0 rounded-xl border border-dashed border-[#E2C79A] bg-[#FFF7EC] px-3 py-2 text-[12px] leading-[1.5] text-[#7A4B00]">
-                        No public source publishes the night share. Stage 1 of the pilot replaces this assumption with Uber&apos;s own number.
-                      </p>
-                    )}
-                  </div>
+                    </div>
+                  ) : ring.note ? (
+                    <p className="m-0 mt-3 rounded-xl border border-dashed border-[#E2C79A] bg-[#FFF7EC] px-3 py-2 text-[12px] leading-[1.5] text-[#7A4B00]">
+                      {ring.note}
+                    </p>
+                  ) : null}
                 </div>
               );
             })}
@@ -407,8 +405,21 @@ export default function Industry() {
       <p className="mb-8 max-w-[640px] text-base leading-[1.65] text-ink-soft [text-wrap:pretty]">
         Ride-hailing in India is huge, growing fast, and fought over by three big apps. Here is
         the market in numbers, the slice I am aiming at, and what every player already ships
-        for safety. Every number carries its source on the card.
+        for safety. Every number carries its source on the card, and the market sizes are my own estimates.
       </p>
+
+      {/* why a ride app would add it */}
+      <Reveal className="mb-8 max-w-[900px]">
+        <div className="rounded-2xl border-l-4 border-brand bg-mist p-6">
+          <div className="mb-1.5 text-[10.5px] font-bold tracking-[1.4px] text-brand">{WHY_RIDE_APP.label}</div>
+          <p className="m-0 text-[15px] leading-[1.65] text-ink">{WHY_RIDE_APP.body}</p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+            <Src k="ncw" />
+            <Src k="etHc" label={WHY_RIDE_APP.etHcLabel} />
+            <Src k="tsafe" />
+          </div>
+        </div>
+      </Reveal>
 
       {/* Market snapshot */}
       <div className="grid gap-3.5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
@@ -420,6 +431,9 @@ export default function Industry() {
           </div>
         ))}
       </div>
+      <p className="m-0 mt-3 text-[12px] leading-[1.5] text-[#A6A6A6]">
+        No source I trust yet sizes India&apos;s late-night ride market, so the rings below are my own estimates and say so.
+      </p>
 
       {/* TAM / SAM / SOM */}
       <div className="mt-8 sm:mt-12">
